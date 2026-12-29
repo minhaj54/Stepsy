@@ -18,7 +18,7 @@ export default function AdminSettingsClient() {
   
   // Contact Settings
   const [contactEmail, setContactEmail] = useState('zarwinto12@gmail.com');
-  const [contactPhone, setContactPhone] = useState('+91 79823 69183');
+  const [contactPhone, setContactPhone] = useState('+91 81308 95802');
   const [contactAddress, setContactAddress] = useState('');
   
   // Social Settings

@@ -4,6 +4,8 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Search, HelpCircle, MessageCircle, Mail } from 'lucide-react';
 import { FaqSchema, BreadcrumbSchema } from '../../components/JsonLd';
+import { RETURNS_POLICY_COPY, REFUND_TIMELINE } from '../../lib/returns';
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE_BELOW_THRESHOLD } from '../../lib/shipping';
 
 interface Faq {
   question: string;
@@ -27,8 +29,8 @@ const FAQS: Faq[] = [
   {
     category: 'Shipping',
     question: 'What are the shipping times and costs?',
-    answer:
-      'Standard shipping takes 3–7 business days across India. Orders above ₹999 ship free; otherwise a flat ₹49 fee applies. You will receive tracking details by email once your order leaves the warehouse.',
+      answer:
+        `Standard shipping takes 3–7 business days across India. Orders above ₹${FREE_SHIPPING_THRESHOLD} ship free; otherwise a flat ₹${SHIPPING_FEE_BELOW_THRESHOLD} fee applies. You will receive tracking details by email once your order leaves the warehouse.`,
   },
   {
     category: 'Shipping',
@@ -40,7 +42,7 @@ const FAQS: Faq[] = [
     category: 'Returns',
     question: 'What is your return and exchange policy?',
     answer:
-      'We offer a 7-day easy return and exchange window for unused items in original packaging. Start a return from your account or the Returns page. Refunds are processed within 5–7 business days to your original payment method.',
+      `${RETURNS_POLICY_COPY} Refunds are processed back to your original payment method within ${REFUND_TIMELINE}. Start a return from your account or the Returns page.`,
   },
   {
     category: 'Returns',
@@ -52,13 +54,19 @@ const FAQS: Faq[] = [
     category: 'Sizing',
     question: 'How do I find the right size?',
     answer:
-      'Each product page lists size options (UK/US/UK). If you are between sizes, we recommend going a half size up for sneakers and a full size up for boots. Check our Size Guide for brand-specific notes.',
+      'Each product page shows sizes as UK/India size (primary) with US size below. If you are between sizes, choose the bigger size. Check our Size Guide for the full conversion chart (UK/India, US, EU, CM).',
   },
   {
     category: 'Payments',
     question: 'Which payment methods do you accept?',
     answer:
-      'We accept UPI, all major credit/debit cards, net banking, and popular wallets. All transactions are encrypted and processed through our secure payment gateway.',
+      'We accept UPI, all major credit/debit cards, net banking, popular wallets, and Cash on Delivery. All transactions are encrypted and processed through our secure payment gateway.',
+  },
+  {
+    category: 'Payments',
+    question: 'Do you offer Cash on Delivery?',
+    answer:
+      'Yes. You can pay with Cash on Delivery when you place your order at checkout. No advance payment is required for COD orders.',
   },
   {
     category: 'Account',
@@ -209,7 +217,7 @@ export default function FaqPage() {
               Email Support
             </a>
             <a
-              href="https://wa.me/917982369183"
+              href="https://wa.me/918130895802"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 sm:px-6 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all active:scale-95"

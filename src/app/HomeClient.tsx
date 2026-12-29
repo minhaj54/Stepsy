@@ -11,6 +11,7 @@ import { ArrowRight, Star, Heart, Zap, Truck, ShieldCheck, RefreshCw, ChevronLef
 import { Product, Brand, Category } from '../types';
 import { useCart } from '../context/CartContext';
 import { featuredBrands } from '../data/featuredBrands';
+import { FREE_SHIPPING_THRESHOLD } from '../lib/shipping';
 import type { Testimonial } from '../lib/data/products';
 
 interface HomeClientProps {
@@ -38,6 +39,11 @@ export default function HomeClient({ products, categories, brands, testimonials 
   const newArrivals = products.filter(p => p.newArrival).slice(0, 4);
   const bestSellers = products.filter(p => p.bestSeller).slice(0, 4);
 
+  // Only brands with at least one live product may appear in the brand bar.
+  const stockedBrandIds = new Set(products.map((p) => p.brand_id));
+  const stockedBrandSlugs = new Set(brands.filter((b) => stockedBrandIds.has(b.id)).map((b) => b.slug));
+  const stockedFeaturedBrands = featuredBrands.filter((b) => stockedBrandSlugs.has(b.slug));
+
   return (
     <div className="w-full flex flex-col">
       {/* Fashion Banner Carousel */}
@@ -50,22 +56,22 @@ export default function HomeClient({ products, categories, brands, testimonials 
             <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
               <Truck className="h-6 w-6" />
             </div>
-            <h3 className="text-sm font-bold text-foreground">Express Delivery</h3>
-            <p className="text-xs text-muted-foreground">Free shipping on orders over ₹1500</p>
+            <h3 className="text-sm font-bold text-foreground">Free Shipping</h3>
+            <p className="text-xs text-muted-foreground">On orders over ₹{FREE_SHIPPING_THRESHOLD}</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <h3 className="text-sm font-bold text-foreground">Secure Payments</h3>
-            <p className="text-xs text-muted-foreground">Encrypted merchant checkout</p>
+            <p className="text-xs text-muted-foreground">UPI, cards &amp; Cash on Delivery</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
               <RefreshCw className="h-6 w-6" />
             </div>
-            <h3 className="text-sm font-bold text-foreground">7-Day Returns</h3>
-            <p className="text-xs text-muted-foreground">Hassle-free size exchanges</p>
+            <h3 className="text-sm font-bold text-foreground">7-Day Easy Returns</h3>
+            <p className="text-xs text-muted-foreground">Size exchange or refund, no questions on size</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
@@ -198,6 +204,9 @@ export default function HomeClient({ products, categories, brands, testimonials 
                           <div className="flex items-center gap-2">
                             <span className="text-sm line-through text-muted-foreground">₹{price}</span>
                             <span className="text-base font-black text-foreground">₹{salePrice}</span>
+                            <span className="px-1.5 py-0.5 bg-accent/20 border border-accent/30 text-accent rounded text-[10px] font-bold uppercase">
+                              {Math.round((1 - salePrice / price) * 100)}% OFF
+                            </span>
                           </div>
                         ) : (
                           <span className="text-base font-black text-foreground">₹{price}</span>
@@ -241,40 +250,42 @@ export default function HomeClient({ products, categories, brands, testimonials 
       <FeaturedProductsSection products={products} />
 
       {/* Brand Partners Bar */}
-      <section className="px-4 sm:px-6 lg:px-8 py-12 text-center">
-        <h3 className="text-xs uppercase font-bold tracking-widest text-muted-foreground mb-8">Featured Footwear Brands</h3>
-        <div className="mx-auto max-w-2xl grid grid-cols-2 md:grid-cols-4 gap-2 items-center justify-items-center">
-          {featuredBrands.map((brand) => (
-            <Link
-              key={brand.id}
-              href={
-                brands.some((b) => b.slug === brand.slug)
-                  ? `/shop?brand=${brand.slug}`
-                  : '/shop'
-              }
-              aria-label={`Shop ${brand.name}`}
-              className="w-full max-w-[200px] aspect-square overflow-hidden bg-secondary hover:bg-muted border border-border hover:border-muted-foreground/50 rounded-2xl flex items-center justify-center transition-all duration-300 group cursor-pointer"
-            >
-              <img
-                src={brand.logo}
-                alt={brand.name}
-                width={200}
-                height={200}
-                loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-              />
-            </Link>
-          ))}
-        </div>
-      </section>
+      {stockedFeaturedBrands.length > 0 && (
+        <section className="px-4 sm:px-6 lg:px-8 py-12 text-center">
+          <h3 className="text-xs uppercase font-bold tracking-widest text-muted-foreground mb-8">Featured Footwear Brands</h3>
+          <div className="mx-auto max-w-2xl grid grid-cols-2 md:grid-cols-4 gap-2 items-center justify-items-center">
+            {stockedFeaturedBrands.map((brand) => (
+              <Link
+                key={brand.id}
+                href={
+                  brands.some((b) => b.slug === brand.slug)
+                    ? `/shop?brand=${brand.slug}`
+                    : '/shop'
+                }
+                aria-label={`Shop ${brand.name}`}
+                className="w-full max-w-[200px] aspect-square overflow-hidden bg-secondary hover:bg-muted border border-border hover:border-muted-foreground/50 rounded-2xl flex items-center justify-center transition-all duration-300 group cursor-pointer"
+              >
+                <img
+                  src={brand.logo}
+                  alt={brand.name}
+                  width={200}
+                  height={200}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Reviews Carousel/Grid */}
       {testimonials.length > 0 && (
         <section className="bg-card py-12 sm:py-16 border-t border-border">
           <div className="px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10 sm:mb-12 space-y-2">
-              <span className="text-xs font-bold text-primary uppercase tracking-wider">Social Proof</span>
-              <h2 className="text-3xl font-extrabold text-foreground tracking-tight">Verified Buyer Feedback</h2>
+              <span className="text-xs font-bold text-primary uppercase tracking-wider">Customer Feedback</span>
+              <h2 className="text-3xl font-extrabold text-foreground tracking-tight">What Customers Say</h2>
             </div>
 
             {/* Mobile Carousel */}
@@ -288,15 +299,7 @@ export default function HomeClient({ products, categories, brands, testimonials 
                     <div key={t.id} className="w-full flex-shrink-0 px-1">
                       <div className="glass-card p-6 rounded-2xl space-y-4">
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <div className="h-10 w-10 bg-primary/20 rounded-full flex items-center justify-center text-sm font-bold text-primary">
-                              {t.initials || t.name.slice(0, 2).toUpperCase()}
-                            </div>
-                            <div>
-                              <h4 className="text-sm font-bold text-foreground">{t.name}</h4>
-                              <p className="text-[10px] text-muted-foreground">Verified Buyer</p>
-                            </div>
-                          </div>
+                          <h4 className="text-sm font-bold text-foreground">{t.name}</h4>
                           <div className="flex gap-0.5 text-accent">
                             {Array.from({ length: t.rating }).map((_, i) => (
                               <Star key={i} className="h-3.5 w-3.5 fill-accent" />
@@ -351,15 +354,7 @@ export default function HomeClient({ products, categories, brands, testimonials 
               {testimonials.map((t) => (
                 <div key={t.id} className="glass-card p-6 rounded-2xl space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="h-10 w-10 bg-primary/20 rounded-full flex items-center justify-center text-sm font-bold text-primary">
-                        {t.initials || t.name.slice(0, 2).toUpperCase()}
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-bold text-foreground">{t.name}</h4>
-                        <p className="text-[10px] text-muted-foreground">Verified Buyer</p>
-                      </div>
-                    </div>
+                    <h4 className="text-sm font-bold text-foreground">{t.name}</h4>
                     <div className="flex gap-0.5 text-accent">
                       {Array.from({ length: t.rating }).map((_, i) => (
                         <Star key={i} className="h-3.5 w-3.5 fill-accent" />

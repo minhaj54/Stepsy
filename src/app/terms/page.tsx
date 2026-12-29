@@ -110,7 +110,7 @@ export default function TermsPage() {
               Email Support
             </a>
             <a
-              href="https://wa.me/917982369183"
+              href="https://wa.me/918130895802"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all"

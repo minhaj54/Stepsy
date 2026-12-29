@@ -4,6 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import { Trash2, ArrowRight, ShieldCheck, Truck, ShoppingCart } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { shippingFeeForSubtotal, isFreeShipping, freeShippingGap, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE_BELOW_THRESHOLD } from '../../lib/shipping';
+import { RETURNS_POLICY_COPY, REFUND_TIMELINE } from '../../lib/returns';
 
 export default function CartPage() {
   const {
@@ -11,6 +13,7 @@ export default function CartPage() {
     removeFromCart,
     updateCartQuantity,
     cartTotal,
+    cartMrpTotal,
     discountedTotal,
     discountAmount,
     appliedCoupon,
@@ -40,6 +43,11 @@ export default function CartPage() {
       </div>
     );
   }
+
+  const shippingFee = shippingFeeForSubtotal(cartTotal);
+  const freeShipping = isFreeShipping(cartTotal);
+  const shippingGap = freeShippingGap(cartTotal);
+  const orderTotal = discountedTotal + shippingFee;
 
   return (
     <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow space-y-4 sm:space-y-6">
@@ -118,12 +126,17 @@ export default function CartPage() {
           <div className="glass-card p-6 rounded-2xl border border-border space-y-6">
             <h3 className="font-extrabold text-foreground text-lg tracking-tight">Order Summary</h3>
 
-            {/* Subtotal, discount, total */}
             <div className="space-y-3.5 text-sm">
               <div className="flex justify-between text-muted-foreground">
                 <span>Subtotal</span>
                 <span className="font-bold text-foreground">₹{cartTotal}</span>
               </div>
+
+              {cartMrpTotal > cartTotal && (
+                <div className="flex justify-between text-green-500 font-medium text-xs">
+                  <span>You save ₹{cartMrpTotal - cartTotal} ({Math.round((1 - cartTotal / cartMrpTotal) * 100)}%)</span>
+                </div>
+              )}
 
               {appliedCoupon && (
                 <div className="flex justify-between text-green-500 font-medium">
@@ -134,15 +147,38 @@ export default function CartPage() {
                 </div>
               )}
 
+              <div className="flex justify-between text-muted-foreground">
+                <span>Shipping</span>
+                <span className="font-bold text-foreground">
+                  ₹{shippingFee}{freeShipping ? ' · FREE' : ''}
+                </span>
+              </div>
+
+              {!freeShipping && (
+                <div className="flex justify-between text-xs text-primary font-medium mb-1">
+                  <span>Add ₹{shippingGap} more for FREE shipping</span>
+                </div>
+              )}
+
               <div className="border-t border-border pt-3.5 flex justify-between text-base">
                 <span className="font-bold text-foreground">Total</span>
                 <span className="font-black text-foreground">
-                  ₹{discountedTotal}
+                  ₹{orderTotal}
                 </span>
               </div>
 
               <p className="text-[10px] text-muted-foreground italic">
-                Shipping charges will be calculated at checkout based on your delivery pincode.
+                {freeShipping
+                  ? 'Free shipping on this order.'
+                  : `Shipping ₹${SHIPPING_FEE_BELOW_THRESHOLD} on orders under ₹${FREE_SHIPPING_THRESHOLD}. Free above.`}
+              </p>
+
+              <p className="text-[10px] text-muted-foreground italic mt-2">
+                {`${RETURNS_POLICY_COPY} Refund within ${REFUND_TIMELINE}.`}
+              </p>
+
+              <p className="text-[10px] text-muted-foreground italic mt-2">
+                Cash on Delivery available at checkout.
               </p>
             </div>
 

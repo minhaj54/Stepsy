@@ -5,11 +5,11 @@ import { BreadcrumbSchema } from '../../components/JsonLd';
 
 export const metadata = {
   title: "Shop Footwear Online | Sneakers, Boots, Loafers - Zarwinto",
-  description: "Shop premium footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands. Free shipping on orders above ₹999. COD available.",
+  description: "Shop footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands. Free shipping on orders above ₹999. COD available.",
   keywords: ["buy shoes online", "footwear store", "sneakers", "boots", "loafers", "formal shoes", "athletic shoes", "Zarwinto", "online shoe store", "best footwear brand"],
   openGraph: {
     title: "Shop Footwear Online | Sneakers, Boots, Loafers - Zarwinto",
-    description: "Shop premium footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands.",
+    description: "Shop footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands.",
     url: "https://zarwinto.com/shop",
     siteName: "Zarwinto",
     type: "website",
@@ -17,7 +17,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Shop Footwear Online | Sneakers, Boots, Loafers - Zarwinto",
-    description: "Shop premium footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands.",
+    description: "Shop footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands.",
   },
   alternates: {
     canonical: "https://zarwinto.com/shop",

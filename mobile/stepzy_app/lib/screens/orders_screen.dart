@@ -52,7 +52,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
   Future<void> _launchWhatsApp() async {
     final uri = Uri.parse(
-      'https://wa.me/917982369183?text=${Uri.encodeComponent('Hi Zarwinto, I need help with my order.')}',
+      'https://wa.me/918130895802?text=${Uri.encodeComponent('Hi Zarwinto, I need help with my order.')}',
     );
     try {
       await launchUrl(uri, mode: LaunchMode.externalApplication);

@@ -12,6 +12,8 @@ import 'screens/login_screen.dart';
 import 'screens/signup_screen.dart';
 import 'screens/shell.dart';
 import 'screens/product_detail.dart';
+import 'screens/rewards_screen.dart';
+import 'screens/rewards_redeem_screen.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -143,6 +145,8 @@ class _ZarwintoAppState extends State<ZarwintoApp> {
           '/login': (context) => const LoginScreen(),
           '/signup': (context) => const SignupScreen(),
           '/shell': (context) => const ZarwintoShell(),
+          '/rewards': (context) => const RewardsScreen(),
+          '/rewards/redeem': (context) => const RewardsRedeemScreen(),
         },
       ),
     );

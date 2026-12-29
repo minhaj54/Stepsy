@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Ruler, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { BreadcrumbSchema } from '../../components/JsonLd';
+import { SIZE_CONVERSION_TABLE } from '../../lib/sizes';
 
 export const metadata = {
   title: 'Size Guide | Shoe Size Chart & Measurement Tips - Zarwinto',
@@ -19,21 +20,7 @@ export const metadata = {
   },
 };
 
-const sizeChart = [
-  { us: '6', uk: '5.5', eu: '38.5', cm: '24.1' },
-  { us: '6.5', uk: '6', eu: '39', cm: '24.6' },
-  { us: '7', uk: '6.5', eu: '40', cm: '25.1' },
-  { us: '7.5', uk: '7', eu: '40.5', cm: '25.6' },
-  { us: '8', uk: '7.5', eu: '41', cm: '26.0' },
-  { us: '8.5', uk: '8', eu: '42', cm: '26.5' },
-  { us: '9', uk: '8.5', eu: '42.5', cm: '27.0' },
-  { us: '9.5', uk: '9', eu: '43', cm: '27.5' },
-  { us: '10', uk: '9.5', eu: '44', cm: '28.0' },
-  { us: '10.5', uk: '10', eu: '44.5', cm: '28.5' },
-  { us: '11', uk: '10.5', eu: '45', cm: '29.0' },
-  { us: '11.5', uk: '11', eu: '45.5', cm: '29.5' },
-  { us: '12', uk: '11.5', eu: '46', cm: '30.0' },
-];
+const sizeChart = SIZE_CONVERSION_TABLE;
 
 const howToMeasure = [
   {
@@ -105,8 +92,8 @@ export default function SizeGuidePage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-primary/10 border-b border-border">
+                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-primary">UK/India</th>
                     <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-primary">US</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-primary">UK</th>
                     <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-primary">EU</th>
                     <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-primary">CM</th>
                   </tr>
@@ -114,8 +101,8 @@ export default function SizeGuidePage() {
                 <tbody className="divide-y divide-border">
                   {sizeChart.map((size, i) => (
                     <tr key={size.us} className={i % 2 === 0 ? 'bg-card' : 'bg-muted/20'}>
-                      <td className="px-4 py-3 font-semibold text-foreground">{size.us}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{size.uk}</td>
+                      <td className="px-4 py-3 font-semibold text-foreground">{Math.round(parseFloat(size.uk))}</td>
+                      <td className="px-4 py-3 text-muted-foreground">{size.us}</td>
                       <td className="px-4 py-3 text-muted-foreground">{size.eu}</td>
                       <td className="px-4 py-3 text-muted-foreground">{size.cm}</td>
                     </tr>
@@ -169,7 +156,7 @@ export default function SizeGuidePage() {
               Continue Shopping
             </Link>
             <a
-              href="https://wa.me/917982369183"
+              href="https://wa.me/918130895802"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all"

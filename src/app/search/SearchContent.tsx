@@ -8,6 +8,7 @@ import { Search, Star, Heart, ArrowRight } from 'lucide-react';
 import { Product } from '../../types';
 import { useCart } from '../../context/CartContext';
 import Link from 'next/link';
+import { getStockedBrandNames } from '../../lib/brands';
 
 interface SearchContentProps {
   products: Product[];
@@ -21,6 +22,11 @@ export default function SearchContent({ products }: SearchContentProps) {
   const query = searchParams.get('q') || '';
   const [searchInput, setSearchInput] = useState(query);
 
+  // Brand suggestions are generated only from brands that actually have
+  // live products (never phantom brands with zero stock).
+  const stockedBrandNames = getStockedBrandNames(products);
+  const popularSuggestions = stockedBrandNames;
+
   useEffect(() => {
     setSearchInput(query);
   }, [query]);
@@ -29,16 +35,6 @@ export default function SearchContent({ products }: SearchContentProps) {
     e.preventDefault();
     router.push(`/search?q=${encodeURIComponent(searchInput.trim())}`);
   };
-
-  const popularSuggestions = [
-    'Sneakers',
-    'Volt',
-    'Leather',
-    'Waterproof',
-    'Boots',
-    'AeroStride',
-    'ApexCraft'
-  ];
 
   const handleTagClick = (tag: string) => {
     setSearchInput(tag);
@@ -114,15 +110,32 @@ export default function SearchContent({ products }: SearchContentProps) {
             </p>
           </div>
 
-          {matchedProducts.length === 0 ? (
-            <div className="glass-card p-12 rounded-3xl text-center space-y-4 max-w-xl mx-auto">
-              <p className="text-3xl">🕵️‍♂️👟</p>
-              <h3 className="text-xl font-extrabold text-foreground">No results found</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                We couldn't find anything matching your keywords. Double-check your spelling or click one of the popular search tags above.
-              </p>
-            </div>
-          ) : (
+            {matchedProducts.length === 0 ? (
+              <div className="glass-card p-12 rounded-3xl text-center space-y-4 max-w-xl mx-auto">
+                <p className="text-3xl">🕵️‍♂️👟</p>
+                <h3 className="text-xl font-extrabold text-foreground">No products found for "{query}"</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  We couldn't find anything matching your keywords. Try one of these instead:
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 pt-2">
+                  <Link href="/shop" className="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-xl text-sm font-bold transition-all">Shop All</Link>
+                  <Link href="/shop?gender=male" className="bg-secondary hover:bg-muted border border-border text-foreground px-4 py-2 rounded-xl text-sm font-bold transition-all">Men</Link>
+                  <Link href="/shop?gender=female" className="bg-secondary hover:bg-muted border border-border text-foreground px-4 py-2 rounded-xl text-sm font-bold transition-all">Women</Link>
+                </div>
+                {popularSuggestions.length > 0 && (
+                  <div className="pt-4">
+                    <p className="text-xs text-muted-foreground mb-2">Popular searches:</p>
+                    <div className="flex flex-wrap justify-center gap-2">
+                      {popularSuggestions.slice(0, 6).map((s) => (
+                        <button key={s} onClick={() => handleTagClick(s)} className="px-3 py-1.5 rounded-full text-xs font-bold bg-secondary text-muted-foreground hover:text-foreground hover:bg-muted border border-border transition-all">
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {matchedProducts.map((product) => {
                 const isWishlisted = wishlist.includes(product.id);
@@ -139,12 +152,6 @@ export default function SearchContent({ products }: SearchContentProps) {
                       <Heart className={`h-4.5 w-4.5 ${isWishlisted ? 'fill-accent text-accent' : ''}`} />
                     </button>
 
-                    {salePrice && (
-                      <span className="absolute top-4 left-4 z-20 px-2 py-0.5 bg-accent text-white text-[10px] font-bold uppercase rounded-md">
-                        Sale
-                      </span>
-                    )}
-
                     <Link href={`/product/${product.slug}`} className="block aspect-square w-full bg-background/40 relative overflow-hidden">
                       <ShimmerImage
                         src={product.images[0]}
@@ -155,13 +162,15 @@ export default function SearchContent({ products }: SearchContentProps) {
 
                     <div className="p-4 flex-grow flex flex-col justify-between">
                       <div>
-                        <div className="flex justify-between items-center text-[10px] text-muted-foreground mb-1">
-                          <span>{product.brand_name}</span>
+                      <div className="flex justify-between items-center text-[10px] text-muted-foreground mb-1">
+                        <span>{product.brand_name}</span>
+                        {product.rating > 0 && (
                           <div className="flex items-center gap-0.5 text-accent font-semibold">
                             <Star className="h-3 w-3 fill-accent" />
                             <span>{product.rating}</span>
                           </div>
-                        </div>
+                        )}
+                      </div>
 
                         <Link href={`/product/${product.slug}`}>
                           <h3 className="font-bold text-foreground text-sm hover:text-primary transition-colors line-clamp-1">
@@ -176,6 +185,9 @@ export default function SearchContent({ products }: SearchContentProps) {
                             <div className="flex items-center gap-1.5">
                               <span className="text-xs line-through text-muted-foreground">₹{price}</span>
                               <span className="text-sm font-black text-foreground">₹{salePrice}</span>
+                              <span className="px-1 py-0.5 bg-accent/20 border border-accent/30 text-accent rounded text-[9px] font-bold uppercase">
+                                {Math.round((1 - salePrice / price) * 100)}% OFF
+                              </span>
                             </div>
                           ) : (
                             <span className="text-sm font-black text-foreground">₹{price}</span>

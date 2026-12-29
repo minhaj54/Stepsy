@@ -11,8 +11,8 @@ import Footer from "../components/Footer";
 import NavigationProgress from "../components/NavigationProgress";
 
 export const metadata: Metadata = {
-  title: "Zarwinto - Premium Footwear & Sneaker Marketplace",
-  description: "Discover the ultimate marketplace for elite athletic runners, custom leather boots, designer sneakers, and comfort footwear.",
+  title: "Zarwinto - Footwear Marketplace",
+  description: "India's footwear marketplace for trusted brands at honest prices. Shop sneakers, boots, and casual footwear.",
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Zarwinto - Premium Footwear Marketplace",
-    description: "Discover the ultimate marketplace for elite athletic runners, custom leather boots, designer sneakers, and comfort footwear.",
+    title: "Zarwinto - Footwear Marketplace",
+    description: "India's footwear marketplace for trusted brands at honest prices. Shop sneakers, boots, and casual footwear.",
     url: "https://zarwinto.com",
     siteName: "Zarwinto",
     type: "website"

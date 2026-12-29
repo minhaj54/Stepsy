@@ -7,6 +7,9 @@ import { Product, Brand, Category } from '../../types';
 import { useCart } from '../../context/CartContext';
 import Link from 'next/link';
 import ShimmerImage from '../../components/ShimmerImage';
+import { getStockedBrands } from '../../lib/brands';
+
+const genderLabel: Record<string, string> = { male: 'Men', female: 'Women', unisex: 'Unisex' };
 
 interface ShopContentProps {
   products: Product[];
@@ -38,11 +41,14 @@ export default function ShopContent({ products, brands, categories }: ShopConten
     ? Math.max(10000, Math.ceil(Math.max(...catalogPrices) / 50) * 50)
     : 10000;
 
+  // Only brands with at least one live product may appear in the filter.
+  const stockedBrands = getStockedBrands(products, brands);
+
   const [maxPrice, setMaxPrice] = useState(priceCeiling);
   const [sortBy, setSortBy] = useState('newest');
   const [currentPage, setCurrentPage] = useState(1);
-  const PRODUCTS_PER_PAGE = 9;
-  
+
+  const PRODUCTS_PER_PAGE = 24;
   // Mobile Filter Drawer
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
 
@@ -158,7 +164,7 @@ export default function ShopContent({ products, brands, categories }: ShopConten
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">Zarwinto Footwear Catalog</h1>
-          <p className="text-muted-foreground text-xs sm:text-sm mt-1">Premium footwear catalog</p>
+          <p className="text-muted-foreground text-xs sm:text-sm mt-1">Footwear catalog</p>
         </div>
 
         <div className="flex w-full md:w-auto items-center justify-between sm:justify-end gap-2 sm:gap-3 self-stretch md:self-auto">
@@ -192,7 +198,7 @@ export default function ShopContent({ products, brands, categories }: ShopConten
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
         {/* Desktop Sidebar Filters */}
-        <aside className="hidden lg:block space-y-8 glass-card p-6 rounded-2xl border border-border">
+        <aside className="hidden lg:block space-y-8 glass-card p-6 rounded-2xl border border-border sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
           <div className="flex justify-between items-center pb-4 border-b border-border">
             <h3 className="font-bold text-foreground text-base">Filter Products</h3>
             <button 
@@ -242,7 +248,7 @@ export default function ShopContent({ products, brands, categories }: ShopConten
               >
                 All Brands
               </button>
-              {brands.map((brand) => (
+              {stockedBrands.map((brand) => (
                 <button
                   key={brand.id}
                   onClick={() => setSelectedBrand(brand.slug)}
@@ -277,7 +283,7 @@ export default function ShopContent({ products, brands, categories }: ShopConten
                     selectedGender === g ? 'bg-primary/20 text-primary font-bold' : 'text-foreground/70 hover:text-foreground'
                   }`}
                 >
-                  {g}
+                  {genderLabel[g]}
                   {selectedGender === g && <Check className="h-4 w-4" />}
                 </button>
               ))}
@@ -356,8 +362,13 @@ export default function ShopContent({ products, brands, categories }: ShopConten
           </div>
         </aside>
 
-        {/* Product Grid Area */}
+         {/* Product Grid Area */}
         <div className="lg:col-span-3">
+          {sortedProducts.length > 0 && (
+            <p className="text-sm text-muted-foreground mb-4">
+              {sortedProducts.length} {sortedProducts.length === 1 ? 'product' : 'products'} found
+            </p>
+          )}
           {sortedProducts.length === 0 ? (
             <div className="glass-card p-12 rounded-3xl text-center space-y-4">
               <p className="text-3xl">👟🚫</p>
@@ -389,13 +400,6 @@ export default function ShopContent({ products, brands, categories }: ShopConten
                     >
                       <Heart className={`h-4.5 w-4.5 ${isWishlisted ? 'fill-accent text-accent' : ''}`} />
                     </button>
-
-                    {/* Product Badge */}
-                    {salePrice && (
-                      <span className="absolute top-4 left-4 z-20 px-2 py-0.5 bg-accent text-white text-[10px] font-bold uppercase rounded-md">
-                        Sale
-                      </span>
-                    )}
 
                     {/* Product Image */}
                     <Link href={`/product/${product.slug}`} className="block aspect-square w-full bg-background/40 relative overflow-hidden">
@@ -448,6 +452,9 @@ export default function ShopContent({ products, brands, categories }: ShopConten
                             <div className="flex items-center gap-2">
                               <span className="text-sm line-through text-muted-foreground">₹{price}</span>
                               <span className="text-base font-black text-foreground">₹{salePrice}</span>
+                              <span className="px-1.5 py-0.5 bg-accent/20 border border-accent/30 text-accent rounded text-[10px] font-bold uppercase">
+                                {Math.round((1 - salePrice / price) * 100)}% OFF
+                              </span>
                             </div>
                           ) : (
                             <span className="text-base font-black text-foreground">₹{price}</span>
@@ -554,7 +561,7 @@ export default function ShopContent({ products, brands, categories }: ShopConten
                 >
                   All Brands
                 </button>
-                {brands.map((brand) => (
+                {stockedBrands.map((brand) => (
                   <button
                     key={brand.id}
                     onClick={() => { setSelectedBrand(brand.slug); setIsFilterDrawerOpen(false); }}
@@ -583,7 +590,7 @@ export default function ShopContent({ products, brands, categories }: ShopConten
                     onClick={() => { setSelectedGender(g); setIsFilterDrawerOpen(false); }}
                     className={`text-left text-sm py-2 px-3 rounded-lg font-semibold flex justify-between items-center capitalize ${selectedGender === g ? 'bg-primary/20 text-primary' : 'text-foreground/70'}`}
                   >
-                    {g}
+                    {genderLabel[g]}
                     {selectedGender === g && <Check className="h-4 w-4" />}
                   </button>
                 ))}

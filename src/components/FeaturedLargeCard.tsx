@@ -38,6 +38,11 @@ export default function FeaturedLargeCard({ product }: FeaturedLargeCardProps) {
         <p className="text-base sm:text-lg font-bold text-foreground mb-4 sm:mb-6">
           ₹{price}
         </p>
+        {product.sale_price && (
+          <span className="text-[10px] sm:text-xs font-bold text-accent uppercase tracking-wider">
+            {Math.round((1 - product.sale_price / product.price) * 100)}% OFF
+          </span>
+        )}
         <span className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 group-hover:gap-3">
           Shop Now
           <ArrowRight className="h-3.5 w-3.5" />

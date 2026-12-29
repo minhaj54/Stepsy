@@ -10,6 +10,7 @@ import confetti from 'canvas-confetti';
 import { useToast } from '../../components/Toast';
 import ShimmerImage from '../../components/ShimmerImage';
 import { getPaymentMethodDisplay } from '../../lib/cashfree';
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE_BELOW_THRESHOLD } from '../../lib/shipping';
 
 interface ShippingRate {
   courier_company_id: number;
@@ -137,7 +138,7 @@ export default function CheckoutPage() {
    // Per Shiprocket API: chargeable weight = max(actual weight, volumetric weight)
    // Volumetric weight = (L × B × H) / 5000
    // We keep volumetric weight below actual weight so actual weight is always the chargeable weight
-    const FREE_SHIPPING_THRESHOLD = 999; // Free shipping for orders above ₹999
+   // FREE_SHIPPING_THRESHOLD is imported from the shared config in lib/shipping.ts
 
     // Fallback dimensions when product doesn't have shipping data
    const DEFAULT_LENGTH = 20;
@@ -468,7 +469,7 @@ export default function CheckoutPage() {
 
    // Free shipping for orders above the threshold
    const isFreeShipping = effectiveDiscountedTotal >= FREE_SHIPPING_THRESHOLD;
-   const shippingCost = isFreeShipping ? 0 : (selectedShipping ? Number(selectedShipping.total_charges.toFixed(2)) : 0);
+   const shippingCost = isFreeShipping ? 0 : (selectedShipping ? Number(selectedShipping.total_charges.toFixed(2)) : SHIPPING_FEE_BELOW_THRESHOLD);
    const finalTotal = Number((effectiveDiscountedTotal + shippingCost).toFixed(2));
 
     const handleSubmit = async (e: React.FormEvent) => {

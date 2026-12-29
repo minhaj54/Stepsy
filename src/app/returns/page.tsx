@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
-import { RefreshCw, ArrowRight, CheckCircle2, Package, Clock, ShieldCheck, MessageCircle, Mail } from 'lucide-react';
+import { RefreshCw, ArrowRight, CheckCircle2, Package, Clock, ShieldCheck, MessageCircle, Mail, Truck } from 'lucide-react';
 import { BreadcrumbSchema } from '../../components/JsonLd';
+import { RETURNS_POLICY_COPY, REFUND_TIMELINE, RETURNS_CONDITION, RETURNS_HOW_TO_START, RETURNS_WHO_PAYS_RETURN_SHIPPING, RETURNS_REFUND_TIMELINE_COPY } from '../../lib/returns';
 
 export const metadata = {
   title: 'Returns & Exchanges Policy | Easy 7-Day Returns - Zarwinto',
@@ -23,31 +24,31 @@ const steps = [
   {
     icon: Package,
     title: 'Start Your Request',
-    description: 'Go to your account, open the order, and click "Return or Exchange" within 7 days of delivery.'
+    description: RETURNS_HOW_TO_START,
   },
   {
     icon: RefreshCw,
     title: 'Pick Return or Exchange',
-    description: 'Choose a refund to your original payment method or exchange for a different size/color of the same shoe.'
+    description: 'Choose a refund to your original payment method or exchange for a different size/color of the same shoe. Sale items are eligible too.'
   },
   {
-    icon: ShieldCheck,
-    title: 'Free Pickup or Drop-off',
-    description: 'We email you a prepaid return label. Schedule a free pickup or drop the package at any partner center.'
+    icon: Truck,
+    title: 'Free Return Pickup',
+    description: RETURNS_WHO_PAYS_RETURN_SHIPPING,
   },
   {
     icon: Clock,
     title: 'Get Refunded or Reshipped',
-    description: 'Refunds are processed within 5–7 business days of inspection. Exchanges ship out as soon as we receive your pair.'
+    description: RETURNS_REFUND_TIMELINE_COPY,
   }
 ];
 
 const policies = [
-  'Items must be unworn, in original condition, and returned with the box and tags.',
-  'Footwear can be tried on indoors on a clean surface to check the fit.',
-  'Sale and final-clearance items are eligible for exchange only, not refund.',
+  RETURNS_CONDITION,
+  'Sale items are eligible for refund or exchange — no exchange-only restriction.',
   'Custom-made and personalized footwear cannot be returned unless defective.',
-  'Defective or wrong items are replaced free of charge, no questions asked.'
+  'Defective or wrong items are replaced free of charge, no questions asked.',
+  RETURNS_WHO_PAYS_RETURN_SHIPPING,
 ];
 
 export default function ReturnsPage() {
@@ -65,8 +66,7 @@ export default function ReturnsPage() {
             Returns & <span className="text-primary">Exchanges</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Not the perfect fit? No worries. Every Zarwinto order comes with a hassle-free 7-day
-            return or exchange window and a free return label.
+            {RETURNS_POLICY_COPY} Refunds are processed back to your original payment method within {REFUND_TIMELINE}.
           </p>
         </div>
       </div>
@@ -136,7 +136,7 @@ export default function ReturnsPage() {
               Email Support
             </a>
             <a
-              href="https://wa.me/917982369183"
+              href="https://wa.me/918130895802"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all"

@@ -13,7 +13,18 @@ export const Footer: React.FC = () => {
     : `/auth/login?redirect=${encodeURIComponent('/account?tab=profile')}`;
 
   return (
-    <footer className="w-full bg-background border-t border-border text-muted-foreground mt-auto">
+    <>
+      <a
+        href="https://wa.me/918130895802?text=Hi%20Zarwinto%2C%20I%20need%20help%20with%20a%20product."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-20 right-4 z-50 lg:bottom-6 h-12 w-12 rounded-full bg-[#25D366] hover:bg-[#1eb455] text-white flex items-center justify-center shadow-lg transition-all active:scale-95"
+      >
+        <MessageCircle className="h-6 w-6" />
+      </a>
+      <footer className="w-full bg-background border-t border-border text-muted-foreground mt-auto">
+
       {/* Newsletter Banner */}
       <div className="border-b border-border py-6 sm:py-8 bg-gradient-to-r from-background via-primary/5 to-background">
         <div className="px-4 sm:px-6 lg:px-8">
@@ -28,7 +39,7 @@ export const Footer: React.FC = () => {
             </div>
             <div className="md:justify-self-end w-full sm:w-auto">
               <a
-                href="https://chat.whatsapp.com/FxZgF6mKgO4E2g6ydFlrX3?s=sh&p=i&mlu=4&ilr=4"
+                href="https://chat.whatsapp.com/B5WzIvmc3pV4mHWSn7Ej6v?s=sw&p=a&iam=2"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1eb455] text-white px-6 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 active:scale-95"
@@ -50,7 +61,7 @@ export const Footer: React.FC = () => {
               ZARW<span className="text-primary">INTO</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Zarwinto is a state-of-the-art premium footwear marketplace offering elite performance shoes, luxury craft sneakers, and all-weather boots.
+              Zarwinto is India's footwear marketplace for trusted brands at honest prices.
             </p>
             <a
               href="https://www.instagram.com/zarwinto?igsh=MWl0MzIzOHkwaDVzbg=="
@@ -129,6 +140,9 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-3 text-sm">
               <li>
+                <Link href="/about" className="hover:text-foreground transition-colors">About Us</Link>
+              </li>
+              <li>
                 <Link href={trackOrderHref} className="hover:text-foreground transition-colors">Track Your Order</Link>
               </li>
               <li>
@@ -162,7 +176,7 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex gap-2.5 items-center">
                 <MessageCircle className="h-5 w-5 text-primary flex-shrink-0" />
-                <a href="https://wa.me/917982369183" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">+91 79823 69183 (WhatsApp)</a>
+                <a href="https://wa.me/918130895802" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">+91 81308 95802 (WhatsApp)</a>
               </li>
             </ul>
           </div>
@@ -170,7 +184,7 @@ export const Footer: React.FC = () => {
 
         {/* Lower Banner */}
         <div className="border-t border-border mt-6 sm:mt-8 pt-4 sm:pt-6 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-[10px] sm:text-xs">
-          <p>© {new Date().getFullYear()} Zarwinto Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Zarwinto. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/open-store" className="inline-flex items-center gap-1.5 text-primary hover:text-primary-hover font-semibold transition-colors">
               <Store className="h-4 w-4" />
@@ -181,7 +195,8 @@ export const Footer: React.FC = () => {
           </div>
         </div>
       </div>
-    </footer>
+      </footer>
+    </>
   );
 };
 export default Footer;

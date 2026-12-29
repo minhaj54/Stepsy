@@ -15,6 +15,7 @@ import '../models/coupon.dart';
 import '../models/banner.dart';
 import '../models/review.dart';
 import '../models/testimonial.dart';
+import '../models/reward_account.dart';
 import '../data/mock_data.dart';
 
 class ZarwintoRepository {
@@ -1003,5 +1004,125 @@ class ZarwintoRepository {
         .order('created_at', ascending: false);
 
     return rows.map<Testimonial>((row) => Testimonial.fromJson(row)).toList();
+  }
+
+  // ============================================================
+  // Zarwinto Rewards
+  // ============================================================
+
+  /// Fetch reward summary for the current user (balance, cycle, history).
+  Future<RewardSummary?> fetchRewardSummary() async {
+    if (client == null) return null;
+    final user = client!.auth.currentUser;
+    if (user == null) return null;
+
+    try {
+      debugPrint('[Repository] fetchRewardSummary()');
+      final result = await client!.rpc(
+        'get_reward_summary',
+      ) as Map<String, dynamic>?;
+
+      if (result == null || result['success'] != true) {
+        debugPrint('[Repository] fetchRewardSummary() failed: $result');
+        return null;
+      }
+      return RewardSummary.fromJson(result);
+    } catch (err) {
+      debugPrint('[Repository] fetchRewardSummary() error: $err');
+      return null;
+    }
+  }
+
+  /// Fetch eligible products for reward redemption.
+  Future<List<Product>> fetchRewardEligibleProducts() async {
+    if (client == null) return [];
+
+    try {
+      debugPrint('[Repository] fetchRewardEligibleProducts()');
+      final result = await client!.rpc(
+        'get_reward_eligible_products',
+      ) as Map<String, dynamic>?;
+
+      if (result == null || result['success'] != true) {
+        debugPrint('[Repository] fetchRewardEligibleProducts() failed: $result');
+        return [];
+      }
+
+      final productsList = (result['products'] as List<dynamic>?) ?? [];
+      return productsList
+          .map((p) => Product.fromSupabase(p as Map<String, dynamic>))
+          .toList();
+    } catch (err) {
+      debugPrint('[Repository] fetchRewardEligibleProducts() error: $err');
+      return [];
+    }
+  }
+
+  /// Redeem coins for a free shoe. Returns the redemption result.
+  Future<Map<String, dynamic>?> redeemReward({
+    required String productId,
+    String? variantId,
+  }) async {
+    if (client == null) return null;
+    final user = client!.auth.currentUser;
+    if (user == null) return null;
+
+    try {
+      debugPrint('[Repository] redeemReward() product=$productId');
+      final result = await client!.rpc(
+        'redeem_reward',
+        params: {
+          'p_user_id': user.id,
+          'p_product_id': productId,
+          'p_variant_id': variantId,
+        },
+      ) as Map<String, dynamic>?;
+
+      return result;
+    } catch (err) {
+      debugPrint('[Repository] redeemReward() error: $err');
+      return {'success': false, 'error': err.toString()};
+    }
+  }
+
+  /// Confirm a redemption after order is placed.
+  Future<bool> confirmRewardRedemption({
+    required String redemptionId,
+    required String orderId,
+  }) async {
+    if (client == null) return false;
+
+    try {
+      debugPrint('[Repository] confirmRewardRedemption() redemption=$redemptionId order=$orderId');
+      final result = await client!.rpc(
+        'confirm_reward_redemption',
+        params: {
+          'p_redemption_id': redemptionId,
+          'p_order_id': orderId,
+        },
+      ) as Map<String, dynamic>?;
+
+      return result != null && result['success'] == true;
+    } catch (err) {
+      debugPrint('[Repository] confirmRewardRedemption() error: $err');
+      return false;
+    }
+  }
+
+  /// Trigger batch processing of reward earnings (for testing/admin use).
+  Future<Map<String, dynamic>?> batchProcessRewards() async {
+    if (client == null) return null;
+
+    try {
+      debugPrint('[Repository] batchProcessRewards()');
+      final result = await client!.rpc(
+        'batch_process_reward_earnings',
+      ) as Map<String, dynamic>?;
+
+      return result;
+    } catch (err) {
+      debugPrint('[Repository] batchProcessRewards() error: $err');
+      return null;
+    }
   }
 }

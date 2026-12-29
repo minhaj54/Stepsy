@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Truck, Package, Clock, ShieldCheck, MapPin, Phone, Mail } from 'lucide-react';
 import { BreadcrumbSchema } from '../../components/JsonLd';
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE_BELOW_THRESHOLD } from '../../lib/shipping';
 
 export const metadata = {
   title: 'Shipping Information | Delivery Times, Rates & Policies - Zarwinto',
@@ -135,12 +136,12 @@ export default function ShippingPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto">
             <div className="text-center p-4">
-              <p className="text-2xl font-black text-foreground">₹49</p>
-              <p className="text-sm text-muted-foreground mt-1">Orders below ₹999</p>
+              <p className="text-2xl font-black text-foreground">₹{SHIPPING_FEE_BELOW_THRESHOLD}</p>
+              <p className="text-sm text-muted-foreground mt-1">Orders below ₹{FREE_SHIPPING_THRESHOLD}</p>
             </div>
             <div className="text-center p-4">
               <p className="text-2xl font-black text-primary">FREE</p>
-              <p className="text-sm text-muted-foreground mt-1">Orders above ₹999</p>
+              <p className="text-sm text-muted-foreground mt-1">Orders above ₹{FREE_SHIPPING_THRESHOLD}</p>
             </div>
             <div className="text-center p-4">
               <p className="text-2xl font-black text-foreground">3-7 Days</p>
@@ -169,7 +170,7 @@ export default function ShippingPage() {
               Email Support
             </a>
             <a
-              href="https://wa.me/917982369183"
+              href="https://wa.me/918130895802"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all"

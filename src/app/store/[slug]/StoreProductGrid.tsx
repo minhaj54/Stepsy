@@ -184,11 +184,6 @@ export default function StoreProductGrid({ initialProducts, storeId, storeSlug, 
                   alt={product.title}
                   className="w-full h-full group-hover:scale-105 transition-transform duration-500"
                 />
-                {salePrice && (
-                  <div className="absolute top-2 left-2 px-2 py-1 bg-accent text-white text-[10px] font-bold uppercase rounded-md">
-                    Sale
-                  </div>
-                )}
               </div>
 
               <div className="p-3 sm:p-5 flex-grow flex flex-col justify-between">

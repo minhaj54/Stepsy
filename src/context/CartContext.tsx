@@ -19,6 +19,7 @@ interface CartContextType {
   updateCartQuantity: (variantId: string, quantity: number) => void;
   clearCart: () => void;
   cartTotal: number;
+  cartMrpTotal: number;
   cartCount: number;
   discountedTotal: number;
   discountAmount: number;
@@ -223,6 +224,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const cartTotal = cart.reduce((total, item) => {
     const price = item.product.sale_price || item.product.price;
     return total + price * item.quantity;
+  }, 0);
+
+  const cartMrpTotal = cart.reduce((total, item) => {
+    return total + item.product.price * item.quantity;
   }, 0);
 
   const cartCount = cart.reduce((count, item) => count + item.quantity, 0);
@@ -700,6 +705,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       updateCartQuantity,
       clearCart,
       cartTotal,
+      cartMrpTotal,
       cartCount,
       discountedTotal,
       discountAmount,

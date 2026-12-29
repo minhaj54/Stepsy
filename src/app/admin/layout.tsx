@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { LayoutDashboard, Users, Store as StoreIcon, Package, Tags, Image as ImageIcon, ShoppingBag, MessageSquare, Settings, ArrowLeft, Shield, Newspaper, Star } from 'lucide-react';
+import { LayoutDashboard, Users, Store as StoreIcon, Package, Tags, Image as ImageIcon, ShoppingBag, MessageSquare, Settings, ArrowLeft, Shield, Newspaper, Star, Gift } from 'lucide-react';
 import { getCurrentUser } from '../../lib/supabase/server';
 import { redirect } from 'next/navigation';
 import AdminMobileNav from './AdminMobileNav';
@@ -17,6 +17,7 @@ const adminNav = [
   { label: 'Testimonials', href: '/admin/testimonials' },
   { label: 'Orders', href: '/admin/orders' },
   { label: 'Reviews', href: '/admin/reviews' },
+  { label: 'Rewards', href: '/admin/rewards' },
   { label: 'Settings', href: '/admin/settings' },
 ];
 
@@ -40,6 +41,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     '/admin/testimonials': MessageSquare,
     '/admin/orders': ShoppingBag,
     '/admin/reviews': MessageSquare,
+    '/admin/rewards': Gift,
     '/admin/settings': Settings,
   };
 

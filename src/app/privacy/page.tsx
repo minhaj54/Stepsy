@@ -4,11 +4,11 @@ import { ShieldCheck, ArrowRight, Mail, MessageCircle } from 'lucide-react';
 import { BreadcrumbSchema } from '../../components/JsonLd';
 
 export const metadata = {
-  title: "Privacy Policy | Data Protection & GDPR Compliance - Zarwinto",
-  description: "How Zarwinto collects, uses, and protects your personal information. Read our privacy policy to understand your data rights and GDPR compliance.",
+  title: "Privacy Policy | Data Protection - Zarwinto",
+  description: "How Zarwinto collects, uses, and protects your personal information. Read our privacy policy to understand your data rights.",
   keywords: ['privacy policy', 'data protection', 'GDPR', 'personal data', 'data security', 'Zarwinto privacy', 'cookie policy', 'data rights'],
   openGraph: {
-    title: "Privacy Policy | Data Protection & GDPR Compliance - Zarwinto",
+    title: "Privacy Policy | Data Protection - Zarwinto",
     description: "How Zarwinto collects, uses, and protects your personal information.",
     url: 'https://zarwinto.com/privacy',
     siteName: "Zarwinto",
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
               Email Support
             </a>
             <a
-              href="https://wa.me/917982369183"
+              href="https://wa.me/918130895802"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition-all"

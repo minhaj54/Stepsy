@@ -3,12 +3,12 @@ import HomeClient from './HomeClient';
 import { getProducts, getBrands, getCategories, getTestimonials } from '../lib/data/products';
 
 export const metadata = {
-  title: "Zarwinto - Premium Footwear & Sneaker Marketplace | Buy Shoes Online",
-  description: "Discover the ultimate marketplace for elite athletic runners, custom leather boots, designer sneakers, and comfort footwear. Shop authentic brands with free shipping, COD, and easy returns.",
+  title: "Zarwinto - Footwear Marketplace | Buy Shoes Online",
+  description: "India's footwear marketplace for trusted brands at honest prices. Shop sneakers, boots, and casual footwear with free shipping, COD, and easy returns.",
   keywords: ["buy shoes online", "footwear marketplace", "sneakers", "boots", "loafers", "formal shoes", "athletic shoes", "Zarwinto", "online shoe store", "best footwear brand", "premium shoes", "designer sneakers"],
   openGraph: {
-    title: "Zarwinto - Premium Footwear & Sneaker Marketplace",
-    description: "Discover the ultimate marketplace for elite athletic runners, custom leather boots, designer sneakers, and comfort footwear.",
+    title: "Zarwinto - Footwear Marketplace",
+    description: "India's footwear marketplace for trusted brands at honest prices. Shop sneakers, boots, and casual footwear.",
     url: "https://zarwinto.com",
     siteName: "Zarwinto",
     type: "website",
@@ -17,14 +17,14 @@ export const metadata = {
         url: "https://zarwinto.com/favicon.ico",
         width: 1200,
         height: 630,
-        alt: "Zarwinto - Premium Footwear Marketplace",
+        alt: "Zarwinto - Footwear Marketplace",
       }
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zarwinto - Premium Footwear & Sneaker Marketplace",
-    description: "Discover the ultimate marketplace for elite athletic runners, custom leather boots, designer sneakers, and comfort footwear.",
+    title: "Zarwinto - Footwear Marketplace",
+    description: "India's footwear marketplace for trusted brands at honest prices. Shop sneakers, boots, and casual footwear.",
     images: ["https://zarwinto.com/favicon.ico"],
   },
   alternates: {

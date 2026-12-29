@@ -12,6 +12,7 @@ import 'help_center_screen.dart';
 import 'privacy_screen.dart';
 import 'terms_screen.dart';
 import 'about_screen.dart';
+import 'rewards_screen.dart';
 
 class AccountTab extends StatefulWidget {
   const AccountTab({super.key});
@@ -21,6 +22,31 @@ class AccountTab extends StatefulWidget {
 }
 
 class _AccountTabState extends State<AccountTab> {
+  bool _rewardsLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadRewardsIfNeeded();
+    });
+  }
+
+  void _loadRewardsIfNeeded() {
+    if (_rewardsLoaded) return;
+    final store = ZarwintoScope.of(context, listen: false);
+    if (store.profile != null && store.rewardSummary == null) {
+      _rewardsLoaded = true;
+      store.loadRewards();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadRewardsIfNeeded();
+  }
+
   @override
   Widget build(BuildContext context) {
     final store = ZarwintoScope.of(context);
@@ -248,6 +274,19 @@ class _AccountTabState extends State<AccountTab> {
         },
       ),
       _MenuItem(
+        icon: HugeIcon(icon: HugeIcons.strokeRoundedStar, color: ZarwintoColors.accent, size: 20),
+        title: 'Zarwinto Rewards',
+        subtitle: _getRewardSubtitle(store),
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const RewardsScreen()),
+          );
+        },
+        badge: store.rewardSummary != null && store.rewardSummary!.canRedeem
+            ? 'FREE SHOE!'
+            : null,
+      ),
+      _MenuItem(
         icon: HugeIcon(icon: HugeIcons.strokeRoundedLocation01, color: ZarwintoColors.primary, size: 20),
         title: 'Delivery Addresses',
         subtitle: 'Manage saved shipping addresses',
@@ -316,12 +355,36 @@ class _AccountTabState extends State<AccountTab> {
             leading: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: ZarwintoColors.primary.withValues(alpha: 0.08),
+                color: item.badge != null
+                    ? ZarwintoColors.accent.withValues(alpha: 0.1)
+                    : ZarwintoColors.primary.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: item.icon,
             ),
-            title: Text(item.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+            title: Row(
+              children: [
+                Text(item.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                if (item.badge != null) ...[
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: ZarwintoColors.accent,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      item.badge!,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
             subtitle: Text(item.subtitle, style: mutedStyle),
             trailing: HugeIcon(icon: HugeIcons.strokeRoundedArrowRight01, color: ZarwintoColors.muted),
             onTap: item.onTap,
@@ -390,10 +453,12 @@ class _MenuItem {
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.badge,
   });
 
   final Widget icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+  final String? badge;
 }

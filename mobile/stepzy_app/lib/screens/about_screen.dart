@@ -114,7 +114,7 @@ class AboutScreen extends StatelessWidget {
                     onTap: () => _launchWhatsApp(),
                     child: const _ContactRow(
                       icon: HugeIcon(icon: HugeIcons.strokeRoundedBubbleChat, color: ZarwintoColors.primary, size: 18),
-                      text: '+91 79823 69183 (WhatsApp)',
+                      text: '+91 81308 95802 (WhatsApp)',
                       isLink: true,
                     ),
                   ),
@@ -149,7 +149,7 @@ class AboutScreen extends StatelessWidget {
   }
 
   Future<void> _launchWhatsApp() async {
-    final uri = Uri.parse('https://wa.me/917982369183');
+    final uri = Uri.parse('https://wa.me/918130895802');
     if (await canLaunchUrl(uri)) await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 

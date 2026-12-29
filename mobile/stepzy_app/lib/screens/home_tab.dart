@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:shimmer/shimmer.dart';
 import '../core/theme.dart';
 import '../models/product.dart';
+import '../models/reward_account.dart';
 import '../providers/zarwinto_store.dart';
 import '../widgets/common.dart';
 import '../widgets/product_card.dart';
@@ -79,6 +80,8 @@ class _HomeTabState extends State<HomeTab> {
                     padding: const EdgeInsets.fromLTRB(20, 12, 20, 120),
                     children: [
                       _HomeHeader(store: store),
+                      const SizedBox(height: 20),
+                      _RewardsCard(store: store),
                       const SizedBox(height: 20),
                       if (store.banners.isEmpty)
                         _BannerShimmer()
@@ -938,4 +941,281 @@ Widget _shimmerProductCard({required double width, required double height}) {
       borderRadius: BorderRadius.circular(16),
     ),
   );
+}
+
+class _RewardsCard extends StatefulWidget {
+  const _RewardsCard({required this.store});
+
+  final ZarwintoStore store;
+
+  @override
+  State<_RewardsCard> createState() => _RewardsCardState();
+}
+
+class _RewardsCardState extends State<_RewardsCard>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeAnim;
+  bool _hasLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
+    _fadeAnim = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+    );
+    _controller.forward();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.store.profile != null) {
+        widget.store.loadRewards().then((_) {
+          if (mounted) setState(() => _hasLoaded = true);
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final summary = widget.store.rewardSummary;
+    final isLoading = !widget.store.loadingRewards && !_hasLoaded;
+
+    if (isLoading && summary == null) {
+      return const SizedBox.shrink();
+    }
+
+    if (widget.store.loadingRewards && summary == null) {
+      return _RewardsCardShimmer();
+    }
+
+    return FadeTransition(
+      opacity: _fadeAnim,
+      child: summary != null
+          ? _buildCardContent(context, summary)
+          : const SizedBox.shrink(),
+    );
+  }
+
+  Widget _buildCardContent(BuildContext context, RewardSummary summary) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(context).pushNamed('/rewards');
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: summary.canRedeem
+                ? [ZarwintoColors.accent, const Color(0xFFEA580C)]
+                : [
+                    ZarwintoColors.primary.withValues(alpha: 0.95),
+                    ZarwintoColors.primaryDark,
+                  ],
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+          ),
+          borderRadius: ZarwintoRadius.all16,
+          boxShadow: [
+            BoxShadow(
+              color: (summary.canRedeem
+                      ? ZarwintoColors.accent
+                      : ZarwintoColors.primary)
+                  .withValues(alpha: 0.25),
+              blurRadius: 14,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(
+                summary.canRedeem
+                    ? Icons.card_giftcard_rounded
+                    : Icons.stars_rounded,
+                color: Colors.white,
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        summary.canRedeem
+                            ? 'Free Shoe Unlocked!'
+                            : 'Zarwinto Rewards',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          '${summary.account.currentCoinBalance} coins',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    summary.canRedeem
+                        ? 'You have enough coins! Tap to redeem your free shoe.'
+                        : '${summary.coinsRemainingToReward} more coins to unlock a free shoe',
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.9),
+                      fontSize: 11,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: summary.progressPercent,
+                      backgroundColor: Colors.white.withValues(alpha: 0.2),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        summary.canRedeem
+                            ? ZarwintoColors.accent
+                            : Colors.white,
+                      ),
+                      minHeight: 4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(
+              Icons.arrow_forward_rounded,
+              color: Colors.white.withValues(alpha: 0.8),
+              size: 20,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RewardsCardShimmer extends StatefulWidget {
+  @override
+  State<_RewardsCardShimmer> createState() => _RewardsCardShimmerState();
+}
+
+class _RewardsCardShimmerState extends State<_RewardsCardShimmer>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 1200),
+      vsync: this,
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                ZarwintoColors.card,
+                ZarwintoColors.background,
+                ZarwintoColors.card,
+              ],
+              stops: [
+                (_controller.value - 0.3).clamp(0.0, 1.0),
+                _controller.value.clamp(0.0, 1.0),
+                (_controller.value + 0.3).clamp(0.0, 1.0),
+              ],
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+            ),
+            borderRadius: ZarwintoRadius.all16,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: ZarwintoColors.border,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: 120,
+                      height: 12,
+                      decoration: BoxDecoration(
+                        color: ZarwintoColors.border,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Container(
+                      width: 160,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: ZarwintoColors.border,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }

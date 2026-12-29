@@ -15,6 +15,7 @@ import '../models/coupon.dart';
 import '../models/banner.dart';
 import '../models/review.dart';
 import '../models/testimonial.dart';
+import '../models/reward_account.dart';
 import '../repositories/zarwinto_repository.dart';
 import '../core/constants.dart';
 
@@ -61,6 +62,13 @@ class ZarwintoStore extends ChangeNotifier {
   List<String> recentlyViewedIds = [];
   List<Review> _currentProductReviews = [];
   bool _loadingReviews = false;
+
+  // Zarwinto Rewards state
+  RewardSummary? rewardSummary;
+  List<Product> rewardEligibleProducts = [];
+  bool loadingRewards = false;
+  bool loadingRewardProducts = false;
+  String? rewardError;
 
   static const int _productPageSize = 8;
   int _productOffset = 0;
@@ -216,6 +224,16 @@ class ZarwintoStore extends ChangeNotifier {
         debugPrint('[Zarwinto] _loadBackgroundData() — loaded ${addresses.length} addresses');
       } catch (e) {
         debugPrint('[Zarwinto] _loadBackgroundData() — addresses load failed: $e');
+      }
+
+      if (profile != null) {
+        debugPrint('[Zarwinto] _loadBackgroundData() — loading rewards...');
+        try {
+          await loadRewards();
+          debugPrint('[Zarwinto] _loadBackgroundData() — rewards loaded: ${rewardSummary != null}');
+        } catch (e) {
+          debugPrint('[Zarwinto] _loadBackgroundData() — rewards load failed: $e');
+        }
       }
     } catch (err) {
       debugPrint('[Zarwinto] _loadBackgroundData() error: $err');
@@ -664,6 +682,81 @@ class ZarwintoStore extends ChangeNotifier {
       final encoded = jsonEncode(appliedCoupon!.toJson());
       prefs.setString('zarwinto_applied_coupon', encoded);
     }
+  }
+
+  // ============================================================
+  // Zarwinto Rewards
+  // ============================================================
+
+  Future<void> loadRewards() async {
+    if (loadingRewards) return;
+    loadingRewards = true;
+    rewardError = null;
+    notifyListeners();
+
+    try {
+      final summary = await repository.fetchRewardSummary();
+      if (summary != null) {
+        rewardSummary = summary;
+      } else {
+        rewardError = 'Failed to load rewards';
+      }
+    } catch (err) {
+      debugPrint('[Zarwinto] loadRewards() error: $err');
+      rewardError = err.toString();
+    } finally {
+      loadingRewards = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> loadRewardEligibleProducts() async {
+    if (loadingRewardProducts) return;
+    loadingRewardProducts = true;
+    notifyListeners();
+
+    try {
+      final products = await repository.fetchRewardEligibleProducts();
+      rewardEligibleProducts = products;
+    } catch (err) {
+      debugPrint('[Zarwinto] loadRewardEligibleProducts() error: $err');
+    } finally {
+      loadingRewardProducts = false;
+      notifyListeners();
+    }
+  }
+
+  Future<Map<String, dynamic>?> redeemReward({
+    required String productId,
+    String? variantId,
+  }) async {
+    try {
+      final result = await repository.redeemReward(
+        productId: productId,
+        variantId: variantId,
+      );
+      if (result != null && result['success'] == true) {
+        await loadRewards();
+      }
+      return result;
+    } catch (err) {
+      debugPrint('[Zarwinto] redeemReward() error: $err');
+      return {'success': false, 'error': err.toString()};
+    }
+  }
+
+  Future<bool> confirmRewardRedemption({
+    required String redemptionId,
+    required String orderId,
+  }) async {
+    return repository.confirmRewardRedemption(
+      redemptionId: redemptionId,
+      orderId: orderId,
+    );
+  }
+
+  Future<void> refreshRewards() async {
+    await loadRewards();
   }
 }
 

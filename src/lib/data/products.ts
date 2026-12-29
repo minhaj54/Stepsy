@@ -175,7 +175,15 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 export async function getRelatedProducts(current: Product, limit = 4): Promise<Product[]> {
   if (!isSupabaseConfigured()) {
     return mockProducts
-      .filter(p => p.category_id === current.category_id && p.id !== current.id)
+      .filter(p => p.id !== current.id && (p.gender === current.gender || p.gender === 'unisex' || current.gender === 'unisex'))
+      .sort((a, b) => {
+        let sa = 0, sb = 0;
+        if (a.category_id === current.category_id) sa += 2;
+        if (b.category_id === current.category_id) sb += 2;
+        if (a.brand_id === current.brand_id) sa += 1;
+        if (b.brand_id === current.brand_id) sb += 1;
+        return sb - sa;
+      })
       .slice(0, limit);
   }
 
@@ -186,22 +194,45 @@ export async function getRelatedProducts(current: Product, limit = 4): Promise<P
     const query = supabase
       .from('products')
       .select(PRODUCT_SELECT)
-      .eq('category_id', current.category_id)
       .eq('status', 'active')
       .neq('id', current.id)
-      .limit(limit);
+      .limit(limit * 4);
 
     const result = await withTimeout(query, 4000);
 
     if (!result || result.error || !result.data?.length) {
       return mockProducts
-        .filter(p => p.category_id === current.category_id && p.id !== current.id)
+        .filter(p => p.id !== current.id && (p.gender === current.gender || p.gender === 'unisex' || current.gender === 'unisex'))
+        .sort((a, b) => {
+          let sa = 0, sb = 0;
+          if (a.category_id === current.category_id) sa += 2;
+          if (b.category_id === current.category_id) sb += 2;
+          if (a.brand_id === current.brand_id) sa += 1;
+          if (b.brand_id === current.brand_id) sb += 1;
+          return sb - sa;
+        })
         .slice(0, limit);
     }
-    return (result.data as DbProduct[]).map(mapDbProduct);
+    const mapped = (result.data as DbProduct[]).map(mapDbProduct).filter(p => p.id !== current.id && (p.gender === current.gender || p.gender === 'unisex' || current.gender === 'unisex'));
+    return mapped.sort((a, b) => {
+      let sa = 0, sb = 0;
+      if (a.category_id === current.category_id) sa += 2;
+      if (b.category_id === current.category_id) sb += 2;
+      if (a.brand_id === current.brand_id) sa += 1;
+      if (b.brand_id === current.brand_id) sb += 1;
+      return sb - sa;
+    }).slice(0, limit);
   } catch {
     return mockProducts
-      .filter(p => p.category_id === current.category_id && p.id !== current.id)
+      .filter(p => p.id !== current.id && (p.gender === current.gender || p.gender === 'unisex' || current.gender === 'unisex'))
+      .sort((a, b) => {
+        let sa = 0, sb = 0;
+        if (a.category_id === current.category_id) sa += 2;
+        if (b.category_id === current.category_id) sb += 2;
+        if (a.brand_id === current.brand_id) sa += 1;
+        if (b.brand_id === current.brand_id) sb += 1;
+        return sb - sa;
+      })
       .slice(0, limit);
   }
 }

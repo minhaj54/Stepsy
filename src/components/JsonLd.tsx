@@ -55,11 +55,11 @@ interface FaqSchemaProps {
 
 export function OrganizationSchema({
   name = 'Zarwinto',
-  description = 'Premium Footwear & Sneaker Marketplace - Discover elite athletic runners, custom leather boots, designer sneakers, and comfort footwear.',
+  description = "India's footwear marketplace for trusted brands at honest prices. Shop sneakers, boots, and casual footwear.",
   url = 'https://zarwinto.com',
   logo = 'https://zarwinto.com/favicon.ico',
   contactPoint = {
-    telephone: '+91-7982369183',
+    telephone: '+91-8130895802',
     contactType: 'customer service',
   },
   sameAs = [
@@ -92,7 +92,7 @@ export function WebSiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Zarwinto',
-    description: 'Premium Footwear & Sneaker Marketplace',
+    description: "India's footwear marketplace for trusted brands at honest prices.",
     url: 'https://zarwinto.com',
     potentialAction: {
       '@type': 'SearchAction',
