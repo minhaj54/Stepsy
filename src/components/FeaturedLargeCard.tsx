@@ -39,7 +39,7 @@ export default function FeaturedLargeCard({ product }: FeaturedLargeCardProps) {
           ₹{price}
         </p>
         {product.sale_price && (
-          <span className="text-[10px] sm:text-xs font-bold text-accent uppercase tracking-wider">
+          <span className="text-[10px] sm:text-xs font-bold text-green-700 uppercase tracking-wider">
             {Math.round((1 - product.sale_price / product.price) * 100)}% OFF
           </span>
         )}

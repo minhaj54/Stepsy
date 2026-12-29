@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Star, Heart, SlidersHorizontal, ArrowUpDown, ChevronDown, Check, X, ArrowRight } from 'lucide-react';
 import { Product, Brand, Category } from '../../types';
@@ -49,6 +49,7 @@ export default function ShopContent({ products, brands, categories }: ShopConten
   const [currentPage, setCurrentPage] = useState(1);
 
   const PRODUCTS_PER_PAGE = 24;
+  const productGridRef = useRef<HTMLDivElement>(null);
   // Mobile Filter Drawer
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
 
@@ -152,6 +153,11 @@ export default function ShopContent({ products, brands, categories }: ShopConten
   const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
   const endIndex = startIndex + PRODUCTS_PER_PAGE;
   const paginatedProducts = sortedProducts.slice(startIndex, endIndex);
+
+  // Scroll to the product grid top when the page changes
+  useEffect(() => {
+    productGridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [currentPage]);
 
   // Reset to page 1 when filters change
   useEffect(() => {
@@ -364,11 +370,6 @@ export default function ShopContent({ products, brands, categories }: ShopConten
 
          {/* Product Grid Area */}
         <div className="lg:col-span-3">
-          {sortedProducts.length > 0 && (
-            <p className="text-sm text-muted-foreground mb-4">
-              {sortedProducts.length} {sortedProducts.length === 1 ? 'product' : 'products'} found
-            </p>
-          )}
           {sortedProducts.length === 0 ? (
             <div className="glass-card p-12 rounded-3xl text-center space-y-4">
               <p className="text-3xl">👟🚫</p>
@@ -384,7 +385,7 @@ export default function ShopContent({ products, brands, categories }: ShopConten
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+            <div ref={productGridRef} className="scroll-mt-20 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
               {paginatedProducts.map((product) => {
                 const isWishlisted = wishlist.includes(product.id);
                 const price = product.price;
@@ -446,28 +447,28 @@ export default function ShopContent({ products, brands, categories }: ShopConten
                         </Link>
                       </div>
 
-                      <div className="flex justify-between items-center mt-3 pt-2.5 sm:mt-4 sm:pt-3 border-t border-border">
-                        <div>
-                          {salePrice ? (
-                            <div className="flex items-center gap-2">
-                              <span className="text-sm line-through text-muted-foreground">₹{price}</span>
-                              <span className="text-base font-black text-foreground">₹{salePrice}</span>
-                              <span className="px-1.5 py-0.5 bg-accent/20 border border-accent/30 text-accent rounded text-[10px] font-bold uppercase">
-                                {Math.round((1 - salePrice / price) * 100)}% OFF
-                              </span>
-                            </div>
-                          ) : (
-                            <span className="text-base font-black text-foreground">₹{price}</span>
-                          )}
+                      <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2.5 sm:mt-4 sm:pt-3 border-t border-border">
+                          <div className="flex flex-wrap items-center gap-1 sm:gap-2 min-w-0">
+                            {salePrice ? (
+                              <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+                                <span className="hidden sm:inline text-xs sm:text-sm line-through text-muted-foreground">₹{price}</span>
+                                <span className="text-sm sm:text-base font-black text-foreground">₹{salePrice}</span>
+                                <span className="px-0.5 py-0 sm:px-1.5 sm:py-0.5 bg-green-500/20 border border-green-500/30 text-green-700 rounded text-[8px] sm:text-[10px] font-bold uppercase whitespace-nowrap leading-none">
+                                  {Math.round((1 - salePrice / price) * 100)}% OFF
+                                </span>
+                              </div>
+                            ) : (
+                              <span className="text-sm sm:text-base font-black text-foreground">₹{price}</span>
+                            )}
+                          </div>
+                          <Link
+                            href={`/product/${product.slug}`}
+                            className="flex-shrink-0 bg-primary hover:bg-primary-hover text-primary-foreground p-1.5 sm:p-2.5 rounded-xl border border-primary hover:border-primary-hover transition-all duration-300"
+                            aria-label="View Details"
+                          >
+                            <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                          </Link>
                         </div>
-                        <Link
-                          href={`/product/${product.slug}`}
-                          className="bg-primary hover:bg-primary-hover text-primary-foreground p-2.5 rounded-xl border border-primary hover:border-primary-hover transition-all duration-300"
-                          aria-label="View Details"
-                        >
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      </div>
                     </div>
                   </div>
                 );

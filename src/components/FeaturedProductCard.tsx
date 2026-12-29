@@ -37,7 +37,7 @@ export default function FeaturedProductCard({ product }: FeaturedProductCardProp
           ₹{price}
         </p>
         {product.sale_price && (
-          <span className="text-[10px] sm:text-xs font-bold text-accent uppercase tracking-wider mt-1 block">
+          <span className="text-[10px] sm:text-xs font-bold text-green-700 uppercase tracking-wider mt-1 block">
             {Math.round((1 - product.sale_price / product.price) * 100)}% OFF
           </span>
         )}

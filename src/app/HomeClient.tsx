@@ -204,7 +204,7 @@ export default function HomeClient({ products, categories, brands, testimonials 
                           <div className="flex items-center gap-2">
                             <span className="text-sm line-through text-muted-foreground">₹{price}</span>
                             <span className="text-base font-black text-foreground">₹{salePrice}</span>
-                            <span className="px-1.5 py-0.5 bg-accent/20 border border-accent/30 text-accent rounded text-[10px] font-bold uppercase">
+                            <span className="px-1.5 py-0.5 bg-green-500/20 border border-green-500/30 text-green-700 rounded text-[10px] font-bold uppercase">
                               {Math.round((1 - salePrice / price) * 100)}% OFF
                             </span>
                           </div>
