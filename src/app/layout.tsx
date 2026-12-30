@@ -7,6 +7,7 @@ import { ThemeProvider } from "../context/ThemeContext";
 import { ToastProvider } from "../components/Toast";
 import { OrganizationSchema, WebSiteSchema } from "../components/JsonLd";
 import Header from "../components/Header";
+import AnnouncementBar from "../components/AnnouncementBar";
 import Footer from "../components/Footer";
 import NavigationProgress from "../components/NavigationProgress";
 
@@ -76,6 +77,9 @@ export default function RootLayout({
                   src="https://sdk.cashfree.com/js/v3/cashfree.js"
                   async
                 />
+                <Suspense fallback={null}>
+                  <AnnouncementBar />
+                </Suspense>
                 <Suspense fallback={null}>
                   <Header />
                 </Suspense>

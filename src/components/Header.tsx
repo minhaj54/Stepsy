@@ -147,12 +147,12 @@ export const Header: React.FC = () => {
   };
 
    const navLinks = [
-      { label: 'Shop All', href: '/shop' },
       { label: 'Men', href: '/shop?gender=male' },
       { label: 'Women', href: '/shop?gender=female' },
+      { label: 'Categories', href: '/shop' },
+      { label: 'Brands', href: '/shop' },
+      { label: 'Under ₹999', href: '/shop?maxPrice=999' },
       { label: 'Partners', href: '/partners' },
-      { label: 'Blog', href: '/blog' },
-      // { label: 'About', href: '/about' } — hidden from nav until owner brings it back
     ];
 
   return (
