@@ -32,7 +32,7 @@ const banners: BannerSlide[] = [
   },
   {
     id: 2,
-    title: 'STREET CULTURE',
+      title: 'Sneakers for Every Day',
     subtitle: 'Urban Fashion Forward',
     description: 'From street style to runway ready. Express your individuality with our exclusive range of sneakers and casual footwear.',
     image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&q=80&w=1600',

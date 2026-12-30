@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ShoppingCart, Heart, Search, User, Menu, X, ChevronRight, Sun, Moon } from 'lucide-react';
 import { useCart } from '../context/CartContext';
@@ -11,6 +10,7 @@ import { useTheme } from '../context/ThemeContext';
 import { getProductsClient } from '../lib/data/products.client';
 import { Product } from '../types';
 import ShimmerImage from './ShimmerImage';
+import Logo from './Logo';
 
 interface Suggestion {
   type: 'product' | 'brand';
@@ -159,21 +159,13 @@ export const Header: React.FC = () => {
     <header className="sticky top-0 z-50 w-full glass-panel border-b border-border backdrop-blur-md">
       <div className="px-3 sm:px-4 md:px-6 lg:px-8">
         <div className="flex h-14 sm:h-16 items-center justify-between gap-3 sm:gap-4">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center gap-2 group">
-              <Image
-                src="/logo.png"
-                alt="Zarwinto"
-                width={150}
-                height={50}
-                priority
-                className="h-auto max-w-full transition-opacity group-hover:opacity-90 duration-300"
-              />
-            </Link>
-          </div>
+            {/* Logo */}
+            <div className="flex-shrink-0">
+              <Logo />
+            </div>
 
-          {/* Desktop Search Bar */}
+          {/* Desktop Search Bar (hidden on /search to avoid duplicate) */}
+          {pathname !== '/search' && (
           <div
             ref={searchContainerRef}
             className="hidden md:flex flex-1 max-w-md relative group"
@@ -256,6 +248,7 @@ export const Header: React.FC = () => {
               )}
             </form>
           </div>
+          )}
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8">

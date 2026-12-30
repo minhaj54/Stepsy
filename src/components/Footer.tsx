@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { MapPin, Mail, Store, MessageCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import Logo from './Logo';
 
 export const Footer: React.FC = () => {
   const { user } = useAuth();
@@ -19,7 +20,7 @@ export const Footer: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="fixed bottom-20 right-4 z-50 lg:bottom-6 h-12 w-12 rounded-full bg-[#25D366] hover:bg-[#1eb455] text-white flex items-center justify-center shadow-lg transition-all active:scale-95"
+        className="fixed bottom-24 right-4 z-40 lg:bottom-6 h-12 w-12 rounded-full bg-[#25D366] hover:bg-[#1eb455] text-white flex items-center justify-center shadow-lg transition-all active:scale-95"
       >
         <MessageCircle className="h-6 w-6" />
       </a>
@@ -31,10 +32,10 @@ export const Footer: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
             <div>
               <h3 className="text-lg sm:text-xl font-bold text-foreground tracking-tight sm:text-2xl">
-                Join the Sneaker Club
+                Join Zarwinto on WhatsApp/Instagram
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Join our WhatsApp group to get early access to exclusive drops, restocks, and weekly edits.
+                Join our WhatsApp and Instagram for new arrivals, restocks, and weekly edits.
               </p>
             </div>
             <div className="md:justify-self-end w-full sm:w-auto">
@@ -56,13 +57,14 @@ export const Footer: React.FC = () => {
       <div className="px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 lg:gap-10">
           {/* Brand Info */}
-          <div className="space-y-4">
-            <Link href="/" className="text-xl font-black tracking-tighter text-foreground">
-              ZARW<span className="text-primary">INTO</span>
-            </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Zarwinto is India's footwear marketplace for trusted brands at honest prices.
-            </p>
+            <div className="space-y-4">
+              <Logo />
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Step into the right choice
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Zarwinto is India's footwear marketplace for trusted brands at honest prices.
+              </p>
             <a
               href="https://www.instagram.com/zarwinto?igsh=MWl0MzIzOHkwaDVzbg=="
               target="_blank"
@@ -183,7 +185,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Lower Banner */}
-        <div className="border-t border-border mt-6 sm:mt-8 pt-4 sm:pt-6 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-[10px] sm:text-xs">
+        <div className="border-t border-border mt-6 sm:mt-8 pt-4 sm:pt-6 pb-20 sm:pb-0 flex flex-col md:flex-row justify-between items-center gap-3 sm:gap-4 text-[10px] sm:text-xs">
           <p>© {new Date().getFullYear()} Zarwinto. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/open-store" className="inline-flex items-center gap-1.5 text-primary hover:text-primary-hover font-semibold transition-colors">

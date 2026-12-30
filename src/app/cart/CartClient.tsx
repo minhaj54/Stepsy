@@ -30,7 +30,7 @@ export default function CartPage() {
         <div className="space-y-2">
           <h1 className="text-3xl font-extrabold text-foreground tracking-tight">Your Cart is Empty</h1>
           <p className="text-muted-foreground text-sm max-w-sm">
-            Looks like you haven't added any footwear to your cart yet. Step up your style with our latest drops.
+            Looks like you haven't added any footwear to your cart yet. Explore our latest arrivals.
           </p>
         </div>
         <Link

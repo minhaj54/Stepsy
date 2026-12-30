@@ -12,8 +12,8 @@
   --popover: #ffffff;
   --popover-foreground: #09090b;
 
-  --primary: #6366f1; /* Indigo */
-  --primary-hover: #4f46e5;
+  --primary: #4F46E5; /* Indigo */
+  --primary-hover: #4338CA;
   --primary-foreground: #ffffff;
 
   --secondary: #f4f4f5;
@@ -22,19 +22,37 @@
   --muted: #f4f4f5;
   --muted-foreground: #71717a;
 
-  --accent: #f97316; /* Amber/Orange */
-  --accent-hover: #ea580c;
+  --accent: #F97316; /* Orange */
+  --accent-hover: #EA580C;
   --accent-foreground: #ffffff;
 
-  --destructive: #ef4444;
+  --destructive: #DC2626;
   --destructive-foreground: #ffffff;
 
-  --border: #e4e4e7;
+  --border: #E5E7EB;
   --input: #f4f4f5;
-  --ring: #6366f1;
+  --ring: #4F46E5;
 
   --glass-bg: rgba(255, 255, 255, 0.6);
   --glass-border: rgba(0, 0, 0, 0.08);
+
+  /* Brand tokens */
+  --brand-primary: #4F46E5;
+  --brand-primary-hover: #4338CA;
+  --brand-accent: #F97316;
+  --brand-ink: #111827;
+  --brand-slate: #475569;
+  --brand-muted: #64748B;
+  --brand-border: #E5E7EB;
+  --brand-bg: #FFFFFF;
+  --brand-bg-soft: #F5F7FF;
+  --sale: #DC2626;
+  --success: #15803D;
+  --warning: #B45309;
+  --error: #DC2626;
+  --whatsapp: #25D366;
+  --radius-card: 16px;
+  --radius-btn: 999px;
 }
 
 .dark {
@@ -49,8 +67,8 @@
   --popover: #111113;
   --popover-foreground: #f4f4f5;
 
-  --primary: #6366f1; /* Indigo */
-  --primary-hover: #4f46e5;
+  --primary: #4F46E5; /* Indigo */
+  --primary-hover: #4338CA;
   --primary-foreground: #ffffff;
 
   --secondary: #1f1f23;
@@ -59,19 +77,37 @@
   --muted: #27272a;
   --muted-foreground: #a1a1aa;
 
-  --accent: #f97316; /* Amber/Orange */
-  --accent-hover: #ea580c;
+  --accent: #F97316; /* Orange */
+  --accent-hover: #EA580C;
   --accent-foreground: #ffffff;
 
-  --destructive: #ef4444;
+  --destructive: #DC2626;
   --destructive-foreground: #ffffff;
 
   --border: #27272a;
   --input: #1f1f23;
-  --ring: #6366f1;
+  --ring: #4F46E5;
 
   --glass-bg: rgba(20, 20, 25, 0.6);
   --glass-border: rgba(255, 255, 255, 0.08);
+
+  /* Brand tokens */
+  --brand-primary: #4F46E5;
+  --brand-primary-hover: #4338CA;
+  --brand-accent: #F97316;
+  --brand-ink: #f4f4f5;
+  --brand-slate: #a1a1aa;
+  --brand-muted: #71717a;
+  --brand-border: #27272a;
+  --brand-bg: #09090b;
+  --brand-bg-soft: #151518;
+  --sale: #DC2626;
+  --success: #15803D;
+  --warning: #B45309;
+  --error: #DC2626;
+  --whatsapp: #25D366;
+  --radius-card: 16px;
+  --radius-btn: 999px;
 }
 
 @theme inline {
@@ -100,8 +136,23 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-slate: var(--brand-slate);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-border: var(--brand-border);
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-bg-soft: var(--brand-bg-soft);
+  --color-sale: var(--sale);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-whatsapp: var(--whatsapp);
+
+  --radius-card: var(--radius-card);
+  --radius-btn: var(--radius-btn);
 }
 
 body {

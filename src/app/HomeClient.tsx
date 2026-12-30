@@ -57,7 +57,7 @@ export default function HomeClient({ products, categories, brands, testimonials 
               <Truck className="h-6 w-6" />
             </div>
             <h3 className="text-sm font-bold text-foreground">Free Shipping</h3>
-            <p className="text-xs text-muted-foreground">On orders of ₹{FREE_SHIPPING_THRESHOLD} and above</p>
+            <p className="text-xs text-muted-foreground">On orders over ₹{FREE_SHIPPING_THRESHOLD}</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
