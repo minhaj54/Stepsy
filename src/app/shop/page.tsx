@@ -10,7 +10,7 @@ export const metadata = {
   openGraph: {
     title: "Shop Footwear Online | Sneakers, Boots, Loafers - Zarwinto",
     description: "Shop footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands.",
-    url: "https://zarwinto.com/shop",
+    url: "https://www.zarwinto.com/shop",
     siteName: "Zarwinto",
     type: "website",
   },
@@ -20,7 +20,7 @@ export const metadata = {
     description: "Shop footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands.",
   },
   alternates: {
-    canonical: "https://zarwinto.com/shop",
+    canonical: "https://www.zarwinto.com/shop",
   },
 };
 
@@ -37,8 +37,8 @@ export default async function ShopPage() {
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Home', url: 'https://zarwinto.com' },
-          { name: 'Shop', url: 'https://zarwinto.com/shop' },
+          { name: 'Home', url: 'https://www.zarwinto.com' },
+          { name: 'Shop', url: 'https://www.zarwinto.com/shop' },
         ]}
       />
       <Suspense fallback={<ShopSkeleton />}>

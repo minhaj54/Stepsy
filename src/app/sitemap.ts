@@ -1,67 +1,30 @@
 import { MetadataRoute } from 'next';
-import { getProducts, getCategories, getBrands, getBlogPosts } from '../lib/data/products';
+import { getProducts, getBlogPosts } from '../lib/data/products';
 import { getStores } from '../lib/data/stores';
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://zarwinto.com';
+const baseUrl = 'https://www.zarwinto.com';
+const STATIC_LASTMOD = new Date('2026-12-30');
 
-  const [products, categories, brands, blogPosts, stores] = await Promise.all([
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [products, blogPosts, stores] = await Promise.all([
     getProducts(),
-    getCategories(),
-    getBrands(),
     getBlogPosts(),
     getStores(),
   ]);
 
   const staticPages = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/shop`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/search`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/faq`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/partners`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/open-store`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/returns`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/shipping`,
-      lastModified: new Date(),
-    },
-    {
-      url: `${baseUrl}/size-guide`,
-      lastModified: new Date(),
-    },
+    { url: baseUrl, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/shop`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/blog`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/about`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/faq`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/partners`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/open-store`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/terms`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/privacy`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/returns`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/shipping`, lastModified: STATIC_LASTMOD },
+    { url: `${baseUrl}/size-guide`, lastModified: STATIC_LASTMOD },
   ];
 
   const productPages = products.map((product) => ({

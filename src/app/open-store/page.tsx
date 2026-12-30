@@ -9,12 +9,12 @@ export const metadata = {
   openGraph: {
     title: 'Open Your Store | Start Selling Online - Zarwinto Seller Program',
     description: 'Start selling on Zarwinto. Open your own footwear store and reach thousands of customers across India.',
-    url: 'https://zarwinto.com/open-store',
+    url: 'https://www.zarwinto.com/open-store',
     siteName: 'Zarwinto',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://zarwinto.com/open-store',
+    canonical: 'https://www.zarwinto.com/open-store',
   },
 };
 
@@ -23,8 +23,8 @@ export default function OpenStorePage() {
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Home', url: 'https://zarwinto.com' },
-          { name: 'Open Your Store', url: 'https://zarwinto.com/open-store' },
+          { name: 'Home', url: 'https://www.zarwinto.com' },
+          { name: 'Open Your Store', url: 'https://www.zarwinto.com/open-store' },
         ]}
       />
       <Suspense fallback={<div className="px-4 sm:px-6 lg:px-8 py-10 text-center">Loading...</div>}>

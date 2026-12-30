@@ -9,12 +9,12 @@ export const metadata = {
   openGraph: {
     title: 'Shopping Cart | Review Your Items - Zarwinto',
     description: 'View and manage your shopping cart. Review your selected footwear before checkout.',
-    url: 'https://zarwinto.com/cart',
+    url: 'https://www.zarwinto.com/cart',
     siteName: 'Zarwinto',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://zarwinto.com/cart',
+    canonical: 'https://www.zarwinto.com/cart',
   },
 };
 
@@ -23,8 +23,8 @@ export default function CartPage() {
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Home', url: 'https://zarwinto.com' },
-          { name: 'Cart', url: 'https://zarwinto.com/cart' },
+          { name: 'Home', url: 'https://www.zarwinto.com' },
+          { name: 'Cart', url: 'https://www.zarwinto.com/cart' },
         ]}
       />
       <Suspense fallback={<div className="px-4 sm:px-6 lg:px-8 py-10 text-center">Loading...</div>}>

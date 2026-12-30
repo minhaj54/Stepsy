@@ -11,12 +11,12 @@ export const metadata = {
   openGraph: {
     title: 'Returns & Exchanges Policy | Easy 7-Day Returns - Zarwinto',
     description: 'Easy 7-day returns and exchanges on all Zarwinto footwear. Learn how to return or exchange your shoes with a free return label.',
-    url: 'https://zarwinto.com/returns',
+    url: 'https://www.zarwinto.com/returns',
     siteName: 'Zarwinto',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://zarwinto.com/returns',
+    canonical: 'https://www.zarwinto.com/returns',
   },
 };
 

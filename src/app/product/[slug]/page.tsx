@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: PageProps) {
   }
 
   const price = product.sale_price || product.price;
-  const title = `${product.title} | ${product.brand_name} - Buy Online at Best Price`;
-  const description = `Buy ${product.title} by ${product.brand_name} online at Zarwinto. ${product.description.substring(0, 120)}... Price: ₹${price}. Free shipping available.`;
+  const title = `${product.brand_name} ${product.title} – Buy Online | Zarwinto`;
+  const description = `Buy ${product.brand_name} ${product.title} online at ₹${price}. ${product.description.substring(0, 120)}. COD available, free shipping over ₹999, 7-day easy returns.`;
 
   return {
     title,
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps) {
         }
       ],
       type: 'website',
-      url: `https://zarwinto.com/product/${product.slug}`,
+      url: `https://www.zarwinto.com/product/${product.slug}`,
     },
     twitter: {
       card: 'summary_large_image',
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps) {
       images: [product.images[0]],
     },
     alternates: {
-      canonical: `https://zarwinto.com/product/${product.slug}`,
+      canonical: `https://www.zarwinto.com/product/${product.slug}`,
     },
   };
 }
@@ -82,14 +82,14 @@ export default async function ProductPage({ params }: PageProps) {
         sku={product.sku}
         rating={product.rating}
         reviewCount={product.reviews_count}
-        url={`https://zarwinto.com/product/${product.slug}`}
+        url={`https://www.zarwinto.com/product/${product.slug}`}
       />
       <BreadcrumbSchema
         items={[
-          { name: 'Home', url: 'https://zarwinto.com' },
-          { name: 'Shop', url: 'https://zarwinto.com/shop' },
-          { name: product.brand_name, url: `https://zarwinto.com/shop?brand=${product.brand_name.toLowerCase().replace(/\s+/g, '-')}` },
-          { name: product.title, url: `https://zarwinto.com/product/${product.slug}` },
+          { name: 'Home', url: 'https://www.zarwinto.com' },
+          { name: 'Shop', url: 'https://www.zarwinto.com/shop' },
+          { name: product.brand_name, url: `https://www.zarwinto.com/shop?brand=${product.brand_name.toLowerCase().replace(/\s+/g, '-')}` },
+          { name: product.title, url: `https://www.zarwinto.com/product/${product.slug}` },
         ]}
       />
       <ProductDetailClient product={product} store={store} initialReviews={reviews} relatedProducts={relatedProducts} />

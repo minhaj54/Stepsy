@@ -11,12 +11,12 @@ export const metadata = {
   openGraph: {
     title: 'Size Guide | Shoe Size Chart & Measurement Tips - Zarwinto',
     description: 'Find your perfect fit with our comprehensive shoe size guide. Convert between US, UK, EU, and CM sizes.',
-    url: 'https://zarwinto.com/size-guide',
+    url: 'https://www.zarwinto.com/size-guide',
     siteName: 'Zarwinto',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://zarwinto.com/size-guide',
+    canonical: 'https://www.zarwinto.com/size-guide',
   },
 };
 

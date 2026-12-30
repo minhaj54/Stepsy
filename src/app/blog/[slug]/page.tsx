@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps) {
       type: 'article',
       publishedTime: post.published_at,
       authors: ['Zarwinto'],
-      url: `https://zarwinto.com/blog/${post.slug}`,
+      url: `https://www.zarwinto.com/blog/${post.slug}`,
     },
     twitter: {
       card: 'summary_large_image',
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps) {
       images: [post.featured_image],
     },
     alternates: {
-      canonical: `https://zarwinto.com/blog/${post.slug}`,
+      canonical: `https://www.zarwinto.com/blog/${post.slug}`,
     },
   };
 }
@@ -78,13 +78,13 @@ export default async function BlogPostPage({ params }: PageProps) {
         image={post.featured_image}
         publishedAt={post.published_at}
         author="Zarwinto"
-        url={`https://zarwinto.com/blog/${post.slug}`}
+        url={`https://www.zarwinto.com/blog/${post.slug}`}
       />
       <BreadcrumbSchema
         items={[
-          { name: 'Home', url: 'https://zarwinto.com' },
-          { name: 'Blog', url: 'https://zarwinto.com/blog' },
-          { name: post.title, url: `https://zarwinto.com/blog/${post.slug}` },
+          { name: 'Home', url: 'https://www.zarwinto.com' },
+          { name: 'Blog', url: 'https://www.zarwinto.com/blog' },
+          { name: post.title, url: `https://www.zarwinto.com/blog/${post.slug}` },
         ]}
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 flex-grow space-y-6 sm:space-y-8 animate-in fade-in duration-500">

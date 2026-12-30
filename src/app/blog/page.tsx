@@ -10,7 +10,7 @@ export const metadata = {
   openGraph: {
     title: "Zarwinto Footwear Blog | Sneaker Trends, Care Guides & Style Tips",
     description: "Read the latest sneaker trends, shoe care guides, style tips, and industry insights on the Zarwinto Footwear Magazine.",
-    url: "https://zarwinto.com/blog",
+    url: "https://www.zarwinto.com/blog",
     siteName: "Zarwinto",
     type: "website",
   },
@@ -20,7 +20,7 @@ export const metadata = {
     description: "Read the latest sneaker trends, shoe care guides, style tips, and industry insights on the Zarwinto Footwear Magazine.",
   },
   alternates: {
-    canonical: "https://zarwinto.com/blog",
+    canonical: "https://www.zarwinto.com/blog",
   },
 };
 
@@ -31,8 +31,8 @@ export default async function BlogIndexPage() {
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Home', url: 'https://zarwinto.com' },
-          { name: 'Blog', url: 'https://zarwinto.com/blog' },
+          { name: 'Home', url: 'https://www.zarwinto.com' },
+          { name: 'Blog', url: 'https://www.zarwinto.com/blog' },
         ]}
       />
       <BlogIndexClient posts={blogPosts} />

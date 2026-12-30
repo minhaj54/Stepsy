@@ -11,12 +11,12 @@ export const metadata = {
   openGraph: {
     title: 'Shipping Information | Delivery Times, Rates & Policies - Zarwinto',
     description: 'Learn about Zarwinto shipping policies, delivery times, shipping rates, tracking, and packaging guidelines.',
-    url: 'https://zarwinto.com/shipping',
+    url: 'https://www.zarwinto.com/shipping',
     siteName: 'Zarwinto',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://zarwinto.com/shipping',
+    canonical: 'https://www.zarwinto.com/shipping',
   },
 };
 

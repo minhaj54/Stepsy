@@ -4,7 +4,8 @@ import { getProducts } from '../../lib/data/products';
 
 export const metadata = {
   title: "Search Footwear - Zarwinto",
-  description: "Search running sneakers, leather boots, loafers and comfort shoes."
+  description: "Search running sneakers, leather boots, loafers and comfort shoes.",
+  robots: { index: false, follow: true },
 };
 
 export const dynamic = 'force-dynamic';

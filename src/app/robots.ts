@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const baseUrl = 'https://zarwinto.com';
+const baseUrl = 'https://www.zarwinto.com';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,18 +9,16 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: '/',
         disallow: [
-          '/api/*',
-          '/admin/*',
-          '/store/*/manage/*',
-          '/account/*',
+          '/api/',
+          '/admin/',
+          '/account/',
           '/cart',
           '/checkout',
+          '/store/*/manage/',
+          '/search',
+          '/*?*sort=',
+          '/*?*filter=',
         ],
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-        disallow: ['/api/*', '/admin/*'],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

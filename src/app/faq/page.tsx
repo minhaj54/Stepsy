@@ -109,8 +109,8 @@ export default function FaqPage() {
       <FaqSchema questions={faqQuestions} />
       <BreadcrumbSchema
         items={[
-          { name: 'Home', url: 'https://zarwinto.com' },
-          { name: 'FAQ', url: 'https://zarwinto.com/faq' },
+          { name: 'Home', url: 'https://www.zarwinto.com' },
+          { name: 'FAQ', url: 'https://www.zarwinto.com/faq' },
         ]}
       />
       <div className="px-4 sm:px-6 lg:px-8 py-10 flex-grow">

@@ -12,12 +12,12 @@ export const metadata = {
   openGraph: {
     title: "Partner Stores | Independent Sellers & Premium Brands - Zarwinto",
     description: "Discover unique footwear collections from independent sellers and premium brands on Zarwinto.",
-    url: "https://zarwinto.com/partners",
+    url: "https://www.zarwinto.com/partners",
     siteName: "Zarwinto",
     type: "website",
   },
   alternates: {
-    canonical: "https://zarwinto.com/partners",
+    canonical: "https://www.zarwinto.com/partners",
   },
 };
 

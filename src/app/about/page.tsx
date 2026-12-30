@@ -9,12 +9,12 @@ export const metadata = {
   openGraph: {
     title: 'About Us | Zarwinto Footwear Marketplace',
     description: 'Learn about Zarwinto — an India-first footwear marketplace incubated at Sharda Launchpad.',
-    url: 'https://zarwinto.com/about',
+    url: 'https://www.zarwinto.com/about',
     siteName: 'Zarwinto',
     type: 'website',
   },
   alternates: {
-    canonical: 'https://zarwinto.com/about',
+    canonical: 'https://www.zarwinto.com/about',
   },
 };
 

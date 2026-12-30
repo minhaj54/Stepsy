@@ -10,12 +10,12 @@ export const metadata = {
   openGraph: {
     title: "Privacy Policy | Data Protection - Zarwinto",
     description: "How Zarwinto collects, uses, and protects your personal information.",
-    url: 'https://zarwinto.com/privacy',
+    url: 'https://www.zarwinto.com/privacy',
     siteName: "Zarwinto",
     type: "website",
   },
   alternates: {
-    canonical: 'https://zarwinto.com/privacy',
+    canonical: 'https://www.zarwinto.com/privacy',
   },
 };
 

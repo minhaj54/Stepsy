@@ -10,12 +10,12 @@ export const metadata = {
   openGraph: {
     title: "Terms of Service | User Agreement & Policies - Zarwinto",
     description: "The terms and conditions governing your use of the Zarwinto marketplace.",
-    url: 'https://zarwinto.com/terms',
+    url: 'https://www.zarwinto.com/terms',
     siteName: "Zarwinto",
     type: "website",
   },
   alternates: {
-    canonical: 'https://zarwinto.com/terms',
+    canonical: 'https://www.zarwinto.com/terms',
   },
 };
 

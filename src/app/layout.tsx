@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Zarwinto - Footwear Marketplace",
+  title: "Zarwinto",
     description: "India's footwear marketplace for trusted brands at honest prices. Shop sneakers, boots, and casual footwear.",
-    url: "https://zarwinto.com",
+    url: "https://www.zarwinto.com",
     siteName: "Zarwinto",
     type: "website"
   },
