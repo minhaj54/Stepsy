@@ -57,14 +57,14 @@ export default function HomeClient({ products, categories, brands, testimonials 
               <Truck className="h-6 w-6" />
             </div>
             <h3 className="text-sm font-bold text-foreground">Free Shipping</h3>
-            <p className="text-xs text-muted-foreground">On orders over ₹{FREE_SHIPPING_THRESHOLD}</p>
+            <p className="text-xs text-muted-foreground">On orders of ₹{FREE_SHIPPING_THRESHOLD} and above</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <h3 className="text-sm font-bold text-foreground">Secure Payments</h3>
-            <p className="text-xs text-muted-foreground">UPI, cards &amp; Cash on Delivery</p>
+            <p className="text-xs text-muted-foreground">Cash on Delivery at checkout</p>
           </div>
           <div className="flex flex-col items-center gap-1">
             <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
@@ -77,8 +77,8 @@ export default function HomeClient({ products, categories, brands, testimonials 
             <div className="p-2.5 bg-primary/10 text-primary rounded-lg">
               <Zap className="h-6 w-6" />
             </div>
-            <h3 className="text-sm font-bold text-foreground">Authentic Only</h3>
-            <p className="text-xs text-muted-foreground">100% verified real shoes</p>
+            <h3 className="text-sm font-bold text-foreground">Partner-Sold</h3>
+            <p className="text-xs text-muted-foreground">Sold by trusted partner stores on Zarwinto</p>
           </div>
         </div>
       </section>

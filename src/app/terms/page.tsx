@@ -38,11 +38,18 @@ const sections = [
   },
   {
     title: '5. Marketplace & Sellers',
-    body: 'Zarwinto is a multi-vendor marketplace. Each partner store is responsible for the products they list, including authenticity, quality, and fulfillment. Zarwinto facilitates the transaction but is not the manufacturer of the goods unless explicitly stated.'
+    // OWNER_CONFIRM: legal responsibility wording (who stands behind authenticity
+    // and returns) needs owner approval before publishing. Copy below aligns with
+    // the site's partner-sold and 7-Day Easy Returns promises; no unprovable
+    // "100% verified" claim is made.
+    body: 'Zarwinto is a multi-vendor marketplace. Products are listed and sold by partner stores, who are responsible for the items they list. Zarwinto facilitates the transaction and provides the Returns & Exchanges policy, and is not the manufacturer of the goods unless explicitly stated.'
   },
   {
     title: '6. Returns, Exchanges & Refunds',
-    body: 'Returns and exchanges are governed by our Returns & Exchanges policy. Refunds are issued to your original payment method after the returned item passes inspection. Sale and customized items may have different eligibility.'
+    // OWNER_CONFIRM: the COD refund method (bank transfer vs UPI to the customer's
+    // account) must be confirmed by the owner before this is final. Sale items are
+    // treated the same as new items per Option A; legal wording is flagged here.
+    body: 'Returns and exchanges are governed by our Returns & Exchanges policy: 7-day size exchange or full refund, including sale items, with free return pickup and a refund in 5–7 business days. Refunds are issued to your original payment method for prepaid orders; for Cash on Delivery orders, refunds are paid to your bank account via bank transfer or UPI. Custom-made and personalized footwear cannot be returned unless defective.'
   },
   {
     title: '7. Intellectual Property',

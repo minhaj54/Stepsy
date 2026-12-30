@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ShoppingCart, Heart, Search, User, Menu, X, ChevronRight, Sun, Moon } from 'lucide-react';
 import { useCart } from '../context/CartContext';
@@ -161,9 +162,14 @@ export const Header: React.FC = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center gap-2 group">
-              <span className="text-2xl font-black tracking-tighter text-foreground flex items-center">
-                ZARW<span className="text-primary group-hover:text-accent transition-colors duration-300">INTO</span>
-              </span>
+              <Image
+                src="/logo.png"
+                alt="Zarwinto"
+                width={150}
+                height={50}
+                priority
+                className="h-auto max-w-full transition-opacity group-hover:opacity-90 duration-300"
+              />
             </Link>
           </div>
 

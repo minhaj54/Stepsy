@@ -10,6 +10,7 @@ import ShimmerImage from '../../components/ShimmerImage';
 import { getStockedBrands } from '../../lib/brands';
 
 const genderLabel: Record<string, string> = { male: 'Men', female: 'Women', unisex: 'Unisex' };
+const norm = (s: string) => (s ?? '').trim().toLowerCase();
 
 interface ShopContentProps {
   products: Product[];
@@ -106,8 +107,19 @@ export default function ShopContent({ products, brands, categories }: ShopConten
     // Category match
     if (selectedCategory && product.category_slug !== selectedCategory) return false;
 
-    // Brand match
-    if (selectedBrand && product.brand_id !== selectedBrand && brands.find(b => b.slug === selectedBrand)?.id !== product.brand_id) return false;
+    // Brand match — by id or name (name takes priority so a mismatched brand_id
+    // can't show another brand's products under the selected brand).
+    if (selectedBrand) {
+      const selectedBrandObj = brands.find(b => b.slug === selectedBrand || b.id === selectedBrand);
+      const selName = selectedBrandObj ? norm(selectedBrandObj.name) : norm(selectedBrand);
+      const selId = selectedBrandObj ? selectedBrandObj.id : selectedBrand;
+      const prodName = norm(product.brand_name);
+      const matchesName = prodName === selName;
+      const matchesId = product.brand_id === selId;
+      const hasName = prodName !== '';
+      if (hasName && !matchesName) return false;
+      if (!matchesName && !matchesId) return false;
+    }
 
     // Gender match
     if (selectedGender && (!product.gender || product.gender !== selectedGender)) return false;

@@ -4,7 +4,7 @@ import { BreadcrumbSchema } from '../../components/JsonLd';
 
 export const metadata = {
   title: 'Shopping Cart | Review Your Items - Zarwinto',
-  description: 'View and manage your shopping cart. Review your selected footwear before checkout. Free shipping on orders above ₹999.',
+  description: 'View and manage your shopping cart. Review your selected footwear before checkout. Free shipping on orders of ₹999 and above.',
   keywords: ['shopping cart', 'cart', 'checkout', 'buy shoes', 'Zarwinto cart', 'footwear cart'],
   openGraph: {
     title: 'Shopping Cart | Review Your Items - Zarwinto',

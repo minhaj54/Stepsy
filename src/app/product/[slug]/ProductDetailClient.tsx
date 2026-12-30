@@ -12,6 +12,9 @@ import { useRouter } from 'next/navigation';
 import { useToast } from '../../../components/Toast';
 import ShimmerImage from '../../../components/ShimmerImage';
 import VerifiedBadge from '../../../components/VerifiedBadge';
+import { deliveryTextForPrice, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE_BELOW_THRESHOLD, DELIVERY_TIME_PROMISE, shippingFeeForSubtotal } from '../../../lib/shipping';
+import { RETURNS_SHORT_COPY, RETURNS_REFUND_TIMELINE_COPY } from '../../../lib/returns';
+import { COD_TERMS_COPY } from '../../../lib/payments';
 
 interface ProductDetailClientProps {
   product: Product;
@@ -595,42 +598,43 @@ export default function ProductDetailClient({ product, store, initialReviews, re
                onClick={handleBuyNow}
                className="w-full py-4 px-6 rounded-xl font-bold text-sm text-center flex items-center justify-center gap-2 transition-all duration-300 bg-accent hover:bg-orange-600 text-white shadow-lg shadow-accent/25 cursor-pointer"
              >
-               <Zap className="h-5 w-5" /> Buy Now
-             </button>
-           </div>
+<Zap className="h-5 w-5" /> Buy Now
+              </button>
+            </div>
+
+            {/* Cash on Delivery clarity */}
+            <div className="flex items-start gap-2.5 rounded-xl border border-primary/25 bg-primary/5 p-3 text-xs">
+              <Truck className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+              <p className="text-muted-foreground leading-relaxed">
+                <span className="font-bold text-foreground">Cash on Delivery available.</span> {COD_TERMS_COPY}
+              </p>
+            </div>
 
            {/* Delivery & Warranty */}
            <div className="border-t border-border pt-6 space-y-4">
-             <div className="flex gap-3 items-start text-xs">
-               <Truck className="h-5 w-5 text-primary flex-shrink-0" />
-               <div>
-                 <p className="font-bold text-foreground">Free Express Delivery</p>
-                 <p className="text-muted-foreground mt-0.5">
-                   Estimated delivery by{' '}
-                   {(() => {
-                     const today = new Date();
-                     const minDate = new Date(today);
-                     minDate.setDate(today.getDate() + 5);
-                     const maxDate = new Date(today);
-                     maxDate.setDate(today.getDate() + 7);
-                     const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-                     return `${fmt(minDate)} - ${fmt(maxDate)}`;
-                   })()}
-                 </p>
-               </div>
-             </div>
-            <div className="flex gap-3 items-start text-xs">
+              <div className="flex gap-3 items-start text-xs">
+                <Truck className="h-5 w-5 text-primary flex-shrink-0" />
+                <div>
+                  <p className="font-bold text-foreground">
+                    {shippingFeeForSubtotal(salePrice || price) === 0 ? 'Free delivery' : `Delivery ₹${SHIPPING_FEE_BELOW_THRESHOLD}`}
+                  </p>
+                  <p className="text-muted-foreground mt-0.5">
+                    {deliveryTextForPrice(salePrice || price)}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-3 items-start text-xs">
               <RefreshCw className="h-5 w-5 text-primary flex-shrink-0" />
               <div>
                 <p className="font-bold text-foreground">Easy Returns & Exchanges</p>
-                <p className="text-muted-foreground mt-0.5">7-day exchange window with free return label. Refunds processed within 5-7 business days after inspection.</p>
+                <p className="text-muted-foreground mt-0.5">{RETURNS_SHORT_COPY}</p>
               </div>
             </div>
             <div className="flex gap-3 items-start text-xs">
               <Shield className="h-5 w-5 text-primary flex-shrink-0" />
               <div>
-                <p className="font-bold text-foreground">Authenticity Guaranteed</p>
-                <p className="text-muted-foreground mt-0.5">Every pair is checked manually by our experts before shipping. 100% genuine products or your money back.</p>
+                <p className="font-bold text-foreground">Sold by Partner Stores</p>
+                <p className="text-muted-foreground mt-0.5">Every pair is listed and sold by a partner store on Zarwinto. Check the store profile for details.</p>
               </div>
             </div>
             <div className="flex gap-3 items-start text-xs">
@@ -718,8 +722,8 @@ export default function ProductDetailClient({ product, store, initialReviews, re
                   Shipping & Delivery
                 </h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  We provide fast and secure shipping across India. Standard shipping is completely free for all orders above ₹1500.
-                  Orders are processed within 1-2 business days and delivered within 2-4 business days via our trusted logistics partner, Shiprocket.
+                  We provide fast and secure shipping across India. Standard shipping is completely free for all orders of ₹${FREE_SHIPPING_THRESHOLD} and above.
+                  Orders are processed within 1-2 business days and delivered within ${DELIVERY_TIME_PROMISE} via our trusted logistics partner, Shiprocket.
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   You will receive real-time tracking updates via SMS and email at every step — from dispatch to delivery.
@@ -748,7 +752,7 @@ export default function ProductDetailClient({ product, store, initialReviews, re
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span>Sale and final-clearance items are eligible for exchange only, not refund.</span>
+                    <span>Sale and final-clearance items are eligible for refund or exchange — no exchange-only restriction.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
@@ -760,8 +764,7 @@ export default function ProductDetailClient({ product, store, initialReviews, re
                   </li>
                 </ul>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Once our inspection team validates the returned item, a refund is processed back to your original payment method within 5-7 business days.
-                  Exchanges ship out as soon as we receive your return.
+                  {RETURNS_REFUND_TIMELINE_COPY}
                 </p>
               </div>
 

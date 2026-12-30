@@ -4,7 +4,8 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Search, HelpCircle, MessageCircle, Mail } from 'lucide-react';
 import { FaqSchema, BreadcrumbSchema } from '../../components/JsonLd';
-import { RETURNS_POLICY_COPY, REFUND_TIMELINE } from '../../lib/returns';
+import { RETURNS_POLICY_COPY, COD_REFUND_METHOD } from '../../lib/returns';
+import { COD_TERMS_COPY } from '../../lib/payments';
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE_BELOW_THRESHOLD } from '../../lib/shipping';
 
 interface Faq {
@@ -30,7 +31,7 @@ const FAQS: Faq[] = [
     category: 'Shipping',
     question: 'What are the shipping times and costs?',
       answer:
-        `Standard shipping takes 3–7 business days across India. Orders above ₹${FREE_SHIPPING_THRESHOLD} ship free; otherwise a flat ₹${SHIPPING_FEE_BELOW_THRESHOLD} fee applies. You will receive tracking details by email once your order leaves the warehouse.`,
+        `Standard shipping takes 3–7 business days across India. Free shipping on orders of ₹${FREE_SHIPPING_THRESHOLD} and above; otherwise a flat ₹${SHIPPING_FEE_BELOW_THRESHOLD} fee applies. You will receive tracking details by email once your order leaves the warehouse.`,
   },
   {
     category: 'Shipping',
@@ -42,7 +43,7 @@ const FAQS: Faq[] = [
     category: 'Returns',
     question: 'What is your return and exchange policy?',
     answer:
-      `${RETURNS_POLICY_COPY} Refunds are processed back to your original payment method within ${REFUND_TIMELINE}. Start a return from your account or the Returns page.`,
+      `${RETURNS_POLICY_COPY} ${COD_REFUND_METHOD} Start a return from your account or the Returns page.`,
   },
   {
     category: 'Returns',
@@ -60,13 +61,13 @@ const FAQS: Faq[] = [
     category: 'Payments',
     question: 'Which payment methods do you accept?',
     answer:
-      'We accept UPI, all major credit/debit cards, net banking, popular wallets, and Cash on Delivery. All transactions are encrypted and processed through our secure payment gateway.',
+      'Cash on Delivery is currently the payment method offered at checkout. You can pay for your order by cash when it is delivered; no advance payment is required. ' + COD_TERMS_COPY,
   },
   {
     category: 'Payments',
     question: 'Do you offer Cash on Delivery?',
     answer:
-      'Yes. You can pay with Cash on Delivery when you place your order at checkout. No advance payment is required for COD orders.',
+      'Yes — COD is currently available at checkout. Prepaid card/UPI/wallet options are not yet enabled, so we do not accept them at this time. All COD orders are confirmed and tracked; please keep the amount ready for delivery.',
   },
   {
     category: 'Account',

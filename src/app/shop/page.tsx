@@ -5,7 +5,7 @@ import { BreadcrumbSchema } from '../../components/JsonLd';
 
 export const metadata = {
   title: "Shop Footwear Online | Sneakers, Boots, Loafers - Zarwinto",
-  description: "Shop footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands. Free shipping on orders above ₹999. COD available.",
+  description: "Shop footwear at Zarwinto. Browse sneakers, boots, loafers, formal shoes, and athletic runners from top brands. Free shipping on orders of ₹999 and above. COD available.",
   keywords: ["buy shoes online", "footwear store", "sneakers", "boots", "loafers", "formal shoes", "athletic shoes", "Zarwinto", "online shoe store", "best footwear brand"],
   openGraph: {
     title: "Shop Footwear Online | Sneakers, Boots, Loafers - Zarwinto",

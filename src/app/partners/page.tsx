@@ -64,11 +64,6 @@ export default async function PartnersPage() {
               <p className="text-xl sm:text-2xl lg:text-3xl font-black text-foreground">{stores.length}</p>
               <p className="text-[10px] sm:text-xs text-foreground/50 uppercase tracking-wider mt-0.5 sm:mt-1">Partner Stores</p>
             </div>
-            <div className="w-px h-6 sm:h-8 bg-border hidden sm:block" />
-            <div className="text-center">
-              <p className="text-xl sm:text-2xl lg:text-3xl font-black text-foreground">100%</p>
-              <p className="text-[10px] sm:text-xs text-foreground/50 uppercase tracking-wider mt-0.5 sm:mt-1">Verified Sellers</p>
-            </div>
           </div>
         </div>
       </div>

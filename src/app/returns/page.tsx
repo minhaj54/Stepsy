@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { RefreshCw, ArrowRight, CheckCircle2, Package, Clock, ShieldCheck, MessageCircle, Mail, Truck } from 'lucide-react';
 import { BreadcrumbSchema } from '../../components/JsonLd';
-import { RETURNS_POLICY_COPY, REFUND_TIMELINE, RETURNS_CONDITION, RETURNS_HOW_TO_START, RETURNS_WHO_PAYS_RETURN_SHIPPING, RETURNS_REFUND_TIMELINE_COPY } from '../../lib/returns';
+import { RETURNS_POLICY_COPY, RETURNS_CONDITION, RETURNS_HOW_TO_START, RETURNS_WHO_PAYS_RETURN_SHIPPING, RETURNS_REFUND_TIMELINE_COPY, COD_REFUND_METHOD } from '../../lib/returns';
 
 export const metadata = {
   title: 'Returns & Exchanges Policy | Easy 7-Day Returns - Zarwinto',
@@ -29,7 +29,7 @@ const steps = [
   {
     icon: RefreshCw,
     title: 'Pick Return or Exchange',
-    description: 'Choose a refund to your original payment method or exchange for a different size/color of the same shoe. Sale items are eligible too.'
+    description: 'Choose a refund to your original payment method or exchange for a different size/color of the same shoe. Sale items are eligible for refund or exchange — no exchange-only restriction.'
   },
   {
     icon: Truck,
@@ -49,6 +49,7 @@ const policies = [
   'Custom-made and personalized footwear cannot be returned unless defective.',
   'Defective or wrong items are replaced free of charge, no questions asked.',
   RETURNS_WHO_PAYS_RETURN_SHIPPING,
+  COD_REFUND_METHOD,
 ];
 
 export default function ReturnsPage() {
@@ -66,7 +67,7 @@ export default function ReturnsPage() {
             Returns & <span className="text-primary">Exchanges</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            {RETURNS_POLICY_COPY} Refunds are processed back to your original payment method within {REFUND_TIMELINE}.
+            {RETURNS_POLICY_COPY} {COD_REFUND_METHOD}
           </p>
         </div>
       </div>

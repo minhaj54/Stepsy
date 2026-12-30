@@ -10,6 +10,7 @@ import confetti from 'canvas-confetti';
 import { useToast } from '../../components/Toast';
 import ShimmerImage from '../../components/ShimmerImage';
 import { getPaymentMethodDisplay } from '../../lib/cashfree';
+import { COD_TERMS_COPY } from '../../lib/payments';
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE_BELOW_THRESHOLD } from '../../lib/shipping';
 
 interface ShippingRate {
@@ -467,7 +468,7 @@ export default function CheckoutPage() {
   const [processStep, setProcessStep] = useState('');
   const [completedOrder, setCompletedOrder] = useState<any>(null);
 
-   // Free shipping for orders above the threshold
+  // Free shipping for orders at or above the threshold
    const isFreeShipping = effectiveDiscountedTotal >= FREE_SHIPPING_THRESHOLD;
    const shippingCost = isFreeShipping ? 0 : (selectedShipping ? Number(selectedShipping.total_charges.toFixed(2)) : SHIPPING_FEE_BELOW_THRESHOLD);
    const finalTotal = Number((effectiveDiscountedTotal + shippingCost).toFixed(2));
@@ -487,7 +488,7 @@ export default function CheckoutPage() {
       const address = { fullName, phone, addressLine1, city, state, pincode };
 
       setTimeout(async () => {
-        const order = await placeOrder(address, 'cod', effectiveCart);
+        const order = await placeOrder(address, 'cod', effectiveCart, 0, shippingCost);
 
         if (order) {
           try {
@@ -715,7 +716,7 @@ export default function CheckoutPage() {
         <Link href="/cart" className="text-muted-foreground hover:text-foreground p-2 border border-border bg-card/40 rounded-xl transition-all">
           <ArrowLeft className="h-4 w-4" />
         </Link>
-        <h1 className="text-xl sm:text-3xl font-extrabold text-foreground tracking-tight">Express Checkout</h1>
+        <h1 className="text-xl sm:text-3xl font-extrabold text-foreground tracking-tight">Checkout</h1>
       </div>
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
@@ -814,6 +815,9 @@ export default function CheckoutPage() {
                 <Truck className="h-5 w-5" />
                 <span className="text-xs font-bold">Cash on Delivery</span>
               </div>
+              <p className="text-[11px] text-muted-foreground text-center leading-relaxed">
+                {COD_TERMS_COPY}
+              </p>
             </div>
           </div>
         </div>

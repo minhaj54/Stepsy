@@ -29,7 +29,7 @@ const shippingForBuyers = [
   {
     icon: Clock,
     title: 'Delivery Time',
-    description: 'Standard delivery takes 3-7 business days across India. Metro cities usually receive orders within 2-4 days. Remote areas may take up to 7 days.',
+    description: 'Standard delivery takes 3-7 business days across India. Metro cities usually receive orders within 3-5 business days. Remote areas may take up to 7 business days.',
   },
   {
     icon: Package,
@@ -141,10 +141,10 @@ export default function ShippingPage() {
             </div>
             <div className="text-center p-4">
               <p className="text-2xl font-black text-primary">FREE</p>
-              <p className="text-sm text-muted-foreground mt-1">Orders above ₹{FREE_SHIPPING_THRESHOLD}</p>
+              <p className="text-sm text-muted-foreground mt-1">Orders of ₹{FREE_SHIPPING_THRESHOLD} and above</p>
             </div>
             <div className="text-center p-4">
-              <p className="text-2xl font-black text-foreground">3-7 Days</p>
+              <p className="text-2xl font-black text-foreground">3-7 business days</p>
               <p className="text-sm text-muted-foreground mt-1">Standard Delivery</p>
             </div>
           </div>

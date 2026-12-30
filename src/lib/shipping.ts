@@ -1,6 +1,6 @@
 export const FREE_SHIPPING_THRESHOLD = 999;
 export const SHIPPING_FEE_BELOW_THRESHOLD = 49;
-export const DELIVERY_TIME_PROMISE = '5-7 days';
+export const DELIVERY_TIME_PROMISE = '3-7 business days';
 
 export function shippingFeeForSubtotal(subtotal: number): number {
   return subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE_BELOW_THRESHOLD;
@@ -19,5 +19,5 @@ export function deliveryTextForPrice(price: number): string {
   if (fee === 0) {
     return `Free delivery · Estimated delivery in ${DELIVERY_TIME_PROMISE}`;
   }
-  return `Delivery ₹${fee} · Free on orders over ₹${FREE_SHIPPING_THRESHOLD} · Estimated delivery in ${DELIVERY_TIME_PROMISE}`;
+  return `Delivery ₹${fee} · Free shipping on orders of ₹${FREE_SHIPPING_THRESHOLD} and above · Estimated delivery in ${DELIVERY_TIME_PROMISE}`;
 }

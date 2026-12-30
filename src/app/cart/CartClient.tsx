@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Trash2, ArrowRight, ShieldCheck, Truck, ShoppingCart } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { shippingFeeForSubtotal, isFreeShipping, freeShippingGap, FREE_SHIPPING_THRESHOLD, SHIPPING_FEE_BELOW_THRESHOLD } from '../../lib/shipping';
-import { RETURNS_POLICY_COPY, REFUND_TIMELINE } from '../../lib/returns';
+import { RETURNS_POLICY_COPY, COD_REFUND_METHOD } from '../../lib/returns';
 
 export default function CartPage() {
   const {
@@ -170,11 +170,11 @@ export default function CartPage() {
               <p className="text-[10px] text-muted-foreground italic">
                 {freeShipping
                   ? 'Free shipping on this order.'
-                  : `Shipping ₹${SHIPPING_FEE_BELOW_THRESHOLD} on orders under ₹${FREE_SHIPPING_THRESHOLD}. Free above.`}
+                  : `Shipping ₹${SHIPPING_FEE_BELOW_THRESHOLD} on orders below ₹${FREE_SHIPPING_THRESHOLD}. Free on orders of ₹${FREE_SHIPPING_THRESHOLD} and above.`}
               </p>
 
               <p className="text-[10px] text-muted-foreground italic mt-2">
-                {`${RETURNS_POLICY_COPY} Refund within ${REFUND_TIMELINE}.`}
+                {`${RETURNS_POLICY_COPY} ${COD_REFUND_METHOD}`}
               </p>
 
               <p className="text-[10px] text-muted-foreground italic mt-2">

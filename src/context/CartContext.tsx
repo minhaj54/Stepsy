@@ -29,7 +29,7 @@ interface CartContextType {
   wishlist: string[];
   toggleWishlist: (productId: string) => void;
   orders: Order[];
-  placeOrder: (address: ShippingAddress, paymentMethod: 'prepaid' | 'cod' | 'cashfree', cartItems?: CartItem[], codFee?: number) => Promise<Order | null>;
+  placeOrder: (address: ShippingAddress, paymentMethod: 'prepaid' | 'cod' | 'cashfree', cartItems?: CartItem[], codFee?: number, shippingCharge?: number) => Promise<Order | null>;
   initiateCashfreePayment: (address: ShippingAddress, cartItems?: CartItem[], grandTotal?: number) => Promise<{ order: Order; paymentSessionId: string } | null>;
   redirectToCashfreePayment: (address: ShippingAddress, cartItems?: CartItem[], grandTotal?: number) => Promise<boolean>;
   updateOrderStatus: (orderId: string, status: Order['status']) => Promise<void>;
@@ -291,7 +291,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
    // Place order (for COD or direct prepaid without Cashfree)
-   const placeOrder = async (address: ShippingAddress, paymentMethod: 'prepaid' | 'cod' | 'cashfree' = 'prepaid', cartItems?: CartItem[], codFee: number = 0): Promise<Order | null> => {
+   const placeOrder = async (address: ShippingAddress, paymentMethod: 'prepaid' | 'cod' | 'cashfree' = 'prepaid', cartItems?: CartItem[], codFee: number = 0, shippingCharge: number = 0): Promise<Order | null> => {
      const items = cartItems || cart;
      if (items.length === 0 || !user) return null;
 
@@ -303,7 +303,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Compute total from the actual items being ordered (handles Buy Now where cart may be empty)
     const orderTotal = Number((items.reduce((total, item) => {
       return total + (item.product.sale_price || item.product.price) * item.quantity;
-    }, 0) + codFee).toFixed(2));
+    }, 0) + codFee + shippingCharge).toFixed(2));
 
     const newOrder: Order = {
       id: orderId,
