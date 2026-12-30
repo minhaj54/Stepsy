@@ -147,13 +147,13 @@ export const Header: React.FC = () => {
   };
 
    const navLinks = [
-     { label: 'Shop All', href: '/shop' },
-     { label: 'Men', href: '/shop?gender=male' },
-     { label: 'Women', href: '/shop?gender=female' },
-     { label: 'Partners', href: '/partners' },
-     { label: 'Blog', href: '/blog' },
-     { label: 'About', href: '/about' }
-   ];
+      { label: 'Shop All', href: '/shop' },
+      { label: 'Men', href: '/shop?gender=male' },
+      { label: 'Women', href: '/shop?gender=female' },
+      { label: 'Partners', href: '/partners' },
+      { label: 'Blog', href: '/blog' },
+      // { label: 'About', href: '/about' } — hidden from nav until owner brings it back
+    ];
 
   return (
     <header className="sticky top-0 z-50 w-full glass-panel border-b border-border backdrop-blur-md">
