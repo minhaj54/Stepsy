@@ -27,12 +27,17 @@ export default function ShopContent({ products, brands, categories }: ShopConten
   const initialCategory = searchParams.get('category') || '';
   const initialBrand = searchParams.get('brand') || '';
   const initialGender = searchParams.get('gender') || '';
+  const initialMaxPrice = Number(searchParams.get('maxPrice') || 0);
+  const initialSizes = (searchParams.get('size') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
 
   // Filter States
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedBrand, setSelectedBrand] = useState(initialBrand);
   const [selectedGender, setSelectedGender] = useState(initialGender);
-  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
+  const [selectedSizes, setSelectedSizes] = useState<string[]>(initialSizes);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
 
   // Derive the real price ceiling from the catalog so premium products are
@@ -45,7 +50,9 @@ export default function ShopContent({ products, brands, categories }: ShopConten
   // Only brands with at least one live product may appear in the filter.
   const stockedBrands = getStockedBrands(products, brands);
 
-  const [maxPrice, setMaxPrice] = useState(priceCeiling);
+  const [maxPrice, setMaxPrice] = useState(() =>
+    initialMaxPrice > 0 ? Math.min(initialMaxPrice, priceCeiling) : priceCeiling
+  );
   const [sortBy, setSortBy] = useState('newest');
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -59,8 +66,11 @@ export default function ShopContent({ products, brands, categories }: ShopConten
     setSelectedCategory(searchParams.get('category') || '');
     setSelectedBrand(searchParams.get('brand') || '');
     setSelectedGender(searchParams.get('gender') || '');
+    setSelectedSizes((searchParams.get('size') || '').split(',').map((s) => s.trim()).filter(Boolean));
+    const urlMaxPrice = Number(searchParams.get('maxPrice') || 0);
+    setMaxPrice(urlMaxPrice > 0 ? Math.min(urlMaxPrice, priceCeiling) : priceCeiling);
     setCurrentPage(1);
-  }, [searchParams]);
+  }, [searchParams, priceCeiling]);
 
   // Unique lists from data
   const sizes = ['6', '7', '8', '9', '10', '11', '12'];

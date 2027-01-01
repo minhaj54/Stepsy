@@ -777,25 +777,25 @@ class _TransactionHistory extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               children: [
-                HugeIcon(
+                const HugeIcon(
                   icon: HugeIcons.strokeRoundedTimeQuarter,
                   color: ZarwintoColors.primary,
                   size: 18,
                 ),
-                SizedBox(width: 8),
-                Text(
+                const SizedBox(width: 8),
+                const Text(
                   'Transaction History',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                Spacer(),
+                const Spacer(),
                 Text(
                   '${transactions.length} entries',
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: ZarwintoColors.muted,
                     fontSize: 11,
                   ),

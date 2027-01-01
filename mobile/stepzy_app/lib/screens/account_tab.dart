@@ -261,6 +261,17 @@ class _AccountTabState extends State<AccountTab> {
     }
   }
 
+  String _getRewardSubtitle(ZarwintoStore store) {
+    final summary = store.rewardSummary;
+    if (summary == null) {
+      return 'Buy 5 shoes, get 1 free';
+    }
+    if (summary.canRedeem) {
+      return 'Unlocked! Redeem your free pair now';
+    }
+    return '${summary.account.currentCoinBalance}/${summary.coinsForReward} coins • Earn free shoe';
+  }
+
   Widget _buildMenuSection(ZarwintoStore store) {
     final menuItems = [
       _MenuItem(

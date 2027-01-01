@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:stepzy_app/models/reward_account.dart';
-import 'package:stepzy_app/models/reward_transaction.dart';
+import 'package:zarwinto_app/models/reward_account.dart';
+import 'package:zarwinto_app/models/reward_transaction.dart';
 
 void main() {
   group('RewardSummary', () {

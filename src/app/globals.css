@@ -163,6 +163,38 @@ body {
   overflow-x: hidden;
 }
 
+/* Homepage footer: dark navy surface */
+footer {
+  background: #0B1020;
+  color: rgba(255, 255, 255, 0.72);
+}
+footer h1,
+footer h2,
+footer h3,
+footer h4,
+footer h5 {
+  color: #ffffff;
+}
+footer .text-muted-foreground,
+footer .text-foreground\/70 {
+  color: rgba(255, 255, 255, 0.72);
+}
+footer .border-border {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+footer .bg-secondary {
+  background: rgba(255, 255, 255, 0.08);
+}
+footer a:hover {
+  color: #ffffff;
+}
+footer .text-primary {
+  color: #a5b4fc;
+}
+footer .text-primary:hover {
+  color: #ffffff;
+}
+
 /* Glassmorphism card utilities */
 .glass-panel {
   background: var(--glass-bg);
@@ -236,6 +268,36 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted-foreground);
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    animation: fade-in-up 0.7s ease-out forwards;
+  }
+  .reveal-1 { animation-delay: 0.08s; }
+  .reveal-2 { animation-delay: 0.16s; }
+  .reveal-3 { animation-delay: 0.24s; }
+  .reveal-4 { animation-delay: 0.32s; }
+  .animate-float-soft {
+    animation: float-soft 6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .animate-float-soft {
+    animation: none;
+    opacity: 1;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom animations */

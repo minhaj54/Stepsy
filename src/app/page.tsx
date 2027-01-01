@@ -1,6 +1,7 @@
 import React from 'react';
 import HomeClient from './HomeClient';
-import { getProducts, getBrands, getCategories, getTestimonials } from '../lib/data/products';
+import { getProducts, getBrands, getCategories, getTestimonials, getBlogPosts } from '../lib/data/products';
+import { getStores } from '../lib/data/stores';
 
 export const metadata = {
   title: "Zarwinto",
@@ -14,10 +15,10 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.zarwinto.com/favicon.ico",
+        url: "https://www.zarwinto.com/images/home/need-running.jpg",
         width: 1200,
-        height: 630,
-        alt: "Zarwinto - Footwear Marketplace",
+        height: 1600,
+        alt: "Zarwinto - India's Footwear-Only Marketplace",
       }
     ],
   },
@@ -25,7 +26,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Zarwinto - Footwear Marketplace",
     description: "India's footwear marketplace for trusted brands at honest prices. Shop sneakers, boots, and casual footwear.",
-    images: ["https://www.zarwinto.com/favicon.ico"],
+    images: ["https://www.zarwinto.com/images/home/need-running.jpg"],
   },
   alternates: {
     canonical: "https://www.zarwinto.com",
@@ -35,11 +36,13 @@ export const metadata = {
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [products, brands, categories, testimonials] = await Promise.all([
+  const [products, brands, categories, testimonials, stores, blogPosts] = await Promise.all([
     getProducts(),
     getBrands(),
     getCategories(),
     getTestimonials(),
+    getStores(),
+    getBlogPosts(),
   ]);
 
   return (
@@ -48,6 +51,8 @@ export default async function HomePage() {
       brands={brands}
       categories={categories}
       testimonials={testimonials}
+      stores={stores}
+      blogPosts={blogPosts}
     />
   );
 }

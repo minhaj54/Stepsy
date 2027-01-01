@@ -1,281 +1,472 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { Product } from '../types';
 
-interface BannerSlide {
-  id: number;
-  title: string;
-  subtitle: string;
-  description: string;
-  image: string;
-  ctaText: string;
-  ctaLink: string;
-  secondaryCtaText?: string;
-  secondaryCtaLink?: string;
-  theme: 'dark' | 'light' | 'gradient';
+interface FashionBannerProps {
+  heroProduct?: Product;
+  startingPrice?: number;
 }
 
-const banners: BannerSlide[] = [
-  {
-    id: 1,
-    title: 'UNISEX ELEGANCE',
-    subtitle: 'Step Into Style',
-    description: 'Discover our curated collection of unisex footwear that blends comfort with contemporary fashion. Designed for everyone, crafted for all.',
-    image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&q=80&w=1600',
-    ctaText: 'Shop Unisex Collection',
-    ctaLink: '/shop?category=sneakers',
-    secondaryCtaText: 'Explore All',
-    secondaryCtaLink: '/shop',
-    theme: 'dark',
-  },
-  {
-    id: 2,
-      title: 'Sneakers for Every Day',
-    subtitle: 'Urban Fashion Forward',
-    description: 'From street style to runway ready. Express your individuality with our exclusive range of sneakers and casual footwear.',
-    image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&q=80&w=1600',
-    ctaText: 'Shop Sneakers',
-    ctaLink: '/shop?category=sneakers',
-    secondaryCtaText: 'New Arrivals',
-    secondaryCtaLink: '/shop?filter=new',
-    theme: 'gradient',
-  },
-  {
-    id: 3,
-    title: 'TIMELESS CLASSICS',
-    subtitle: 'Elegant & Versatile',
-    description: 'Elevate your everyday look with our collection of classic loafers, formal shoes, and versatile designs that never go out of style.',
-    image: 'https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?auto=format&fit=crop&q=80&w=1600',
-    ctaText: 'Shop Formal',
-    ctaLink: '/shop?category=formal',
-    secondaryCtaText: 'View Brands',
-    secondaryCtaLink: '/shop',
-    theme: 'light',
-  },
-  {
-    id: 4,
-    title: 'OUTDOOR ADVENTURE',
-    subtitle: 'Built for the Journey',
-    description: 'Rugged boots and outdoor footwear designed for those who dare to explore. Durable, comfortable, and ready for any terrain.',
-    image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=1600',
-    ctaText: 'Shop Boots',
-    ctaLink: '/shop?category=boots',
-    secondaryCtaText: 'Shop All',
-    secondaryCtaLink: '/shop',
-    theme: 'dark',
-  },
-];
+const SLIDE_DURATION_MS = 6000;
 
-export default function FashionBanner() {
-  const [current, setCurrent] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [isDragging, setIsDragging] = useState(false);
-  const [dragStart, setDragStart] = useState(0);
-  const [dragOffset, setDragOffset] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
+const IMG = {
+  bannerMen: '/images/home/banner-men.jpg',
+  bannerWomen: '/images/home/banner-women.jpg',
+  running: '/images/home/need-running.jpg',
+  formal: '/images/home/need-formal.jpg',
+  sandals: '/images/home/need-sandals.jpg',
+  monsoon: '/images/home/need-monsoon.jpg',
+  sneakerWall: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&q=85&w=1800',
+  streetSneakers: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&q=85&w=1400',
+  casualCanvas: 'https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&q=85&w=1200',
+  bootsDark: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&q=85&w=1200',
+  classicFormal: 'https://images.unsplash.com/photo-1614252329309-de466b039401?auto=format&fit=crop&q=85&w=1200',
+};
 
-  const next = () => setCurrent((prev) => (prev + 1) % banners.length);
-  const prev = () => setCurrent((prev) => (prev - 1 + banners.length) % banners.length);
+export default function FashionBanner({ heroProduct }: FashionBannerProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const fallbackSingle = heroProduct?.images?.[0] || IMG.running;
+
+  const slides = [
+    {
+      id: 'youth',
+      shortLabel: '18–35 Style',
+      eyebrow: 'For Young India · Ages 18–35',
+      heading: (
+        <>
+          Made for the way{' '}
+          <span className="text-[#A5B4FC]">you move.</span>
+        </>
+      ),
+      copy: 'Street, campus, work & weekends — footwear designed for your everyday pace.',
+      primaryCta: { label: 'Shop Men', href: '/shop?gender=male' },
+      secondaryCta: { label: 'Shop Women', href: '/shop?gender=female' },
+      thumb: IMG.bannerMen,
+      thumbFallback: fallbackSingle,
+    },
+    {
+      id: 'fashion',
+      shortLabel: 'Lifestyle',
+      eyebrow: 'Lifestyle Fashion Brand',
+      heading: (
+        <>
+          More than shoes.{' '}
+          <span className="text-[#FDBA74]">It’s your style.</span>
+        </>
+      ),
+      copy: 'Clean silhouettes and fresh drops that anchor every outfit you wear.',
+      primaryCta: { label: 'Explore Styles', href: '/shop' },
+      secondaryCta: null,
+      thumb: IMG.bannerWomen,
+      thumbFallback: IMG.bannerMen,
+    },
+    {
+      id: 'variety',
+      shortLabel: 'Varieties',
+      eyebrow: 'Every Variety in Footwear',
+      heading: (
+        <>
+          Sneakers. Formals.{' '}
+          <span className="text-[#67E8F9]">Boots. Sandals.</span>
+        </>
+      ),
+      copy: 'Every pair you reach for — curated in one clean destination.',
+      primaryCta: { label: 'Browse Categories', href: '/shop' },
+      secondaryCta: null,
+      thumb: IMG.running,
+      thumbFallback: IMG.bannerMen,
+    },
+    {
+      id: 'marketplace',
+      shortLabel: '100% Footwear',
+      eyebrow: 'One Category · Zero Noise',
+      heading: (
+        <>
+          India’s first{' '}
+          <span className="text-[#A5B4FC]">footwear-focused</span> marketplace.
+        </>
+      ),
+      copy: 'Not clothes. Not gadgets. Built entirely around genuine shoes & honest prices.',
+      primaryCta: { label: 'Shop Brands', href: '/shop' },
+      secondaryCta: { label: 'How It Works', href: '#how-it-works' },
+      thumb: IMG.sneakerWall,
+      thumbFallback: IMG.running,
+    },
+    {
+      id: 'occasions',
+      shortLabel: 'Every Moment',
+      eyebrow: 'Everyday · Occasions · Functions',
+      heading: (
+        <>
+          From daily steps to{' '}
+          <span className="text-[#FDBA74]">big days.</span>
+        </>
+      ),
+      copy: 'College mornings, office hours, weddings & festive nights — we’ve got your pair.',
+      primaryCta: { label: 'Shop Formals', href: '/shop?category=formal' },
+      secondaryCta: { label: 'Shop Everyday', href: '/shop?category=casual' },
+      thumb: IMG.formal,
+      thumbFallback: IMG.bannerMen,
+    },
+  ];
+
+  const slideCount = slides.length;
+
+  const goTo = useCallback(
+    (index: number) => {
+      setActiveIndex(((index % slideCount) + slideCount) % slideCount);
+    },
+    [slideCount]
+  );
+
+  const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
+  const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
   useEffect(() => {
-    if (!isAutoPlaying) return;
-    const timer = setInterval(next, 4000);
-    return () => clearInterval(timer);
-  }, [isAutoPlaying]);
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = () => setPrefersReducedMotion(mq.matches);
+    handleChange();
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
 
-  // Drag handlers for manual scrolling
-  const handleDragStart = (clientX: number) => {
-    setIsDragging(true);
-    setIsAutoPlaying(false);
-    setDragStart(clientX);
-    setDragOffset(0);
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slideCount);
+    }, SLIDE_DURATION_MS);
+    return () => window.clearInterval(timer);
+  }, [isPaused, prefersReducedMotion, slideCount]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+    setIsPaused(true);
   };
 
-  const handleDragMove = (clientX: number) => {
-    if (!isDragging) return;
-    setDragOffset(clientX - dragStart);
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const startX = touchStartX.current;
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    if (startX !== null && endX !== null) {
+      const delta = startX - endX;
+      if (Math.abs(delta) > 45) {
+        if (delta > 0) next();
+        else prev();
+      }
+    }
+    touchStartX.current = null;
   };
 
-  const handleDragEnd = () => {
-    if (!isDragging) return;
-    setIsDragging(false);
-    const threshold = 50;
-    if (dragOffset > threshold) {
-      prev();
-    } else if (dragOffset < -threshold) {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
       next();
-    }
-    setDragOffset(0);
-    // Resume auto-play after 5 seconds of inactivity
-    setTimeout(() => setIsAutoPlaying(true), 5000);
-  };
-
-  const onMouseDown = (e: React.MouseEvent) => {
-    e.preventDefault();
-    handleDragStart(e.clientX);
-  };
-
-  const onMouseMove = (e: React.MouseEvent) => {
-    handleDragMove(e.clientX);
-  };
-
-  const onMouseUp = () => {
-    handleDragEnd();
-  };
-
-  const onTouchStart = (e: React.TouchEvent) => {
-    handleDragStart(e.touches[0].clientX);
-  };
-
-  const onTouchMove = (e: React.TouchEvent) => {
-    handleDragMove(e.touches[0].clientX);
-  };
-
-  const onTouchEnd = () => {
-    handleDragEnd();
-  };
-
-  const getThemeClasses = (theme: string) => {
-    switch (theme) {
-      case 'dark':
-        return 'bg-background text-foreground';
-      case 'light':
-        return 'bg-muted text-foreground';
-      case 'gradient':
-        return 'bg-gradient-to-br from-primary/5 via-background to-accent/5 text-foreground';
-      default:
-        return 'bg-background text-foreground';
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prev();
     }
   };
 
-  const getOverlayClasses = (theme: string) => {
-    switch (theme) {
-      case 'dark':
-        return 'bg-gradient-to-r from-background/95 via-background/70 to-background/30';
-      case 'light':
-        return 'bg-gradient-to-r from-muted/95 via-muted/70 to-muted/30';
-      case 'gradient':
-        return 'bg-gradient-to-r from-background/90 via-background/60 to-transparent';
-      default:
-        return 'bg-gradient-to-r from-background/95 via-background/70 to-background/30';
-    }
+  const markFailed = (key: string) => {
+    setFailedSrcs((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
   };
 
-  const handleMouseLeave = () => {
-    if (isDragging) {
-      onMouseUp();
-    } else {
-      setIsAutoPlaying(true);
+  const resolve = (primary: string, fallback: string) =>
+    failedSrcs[primary] ? fallback : primary;
+
+  const renderBackground = (slideId: string, isActive: boolean) => {
+    const zoomClass = `transition-transform duration-[6000ms] ease-out ${
+      isActive && !prefersReducedMotion ? 'scale-[1.05]' : 'scale-100'
+    }`;
+
+    if (slideId === 'youth') {
+      return (
+        <>
+          <img
+            src={resolve(IMG.bannerMen, fallbackSingle)}
+            alt="Young man wearing white sneakers walking up sunlit steps"
+            loading="eager"
+            fetchPriority="high"
+            onError={() => markFailed(IMG.bannerMen)}
+            className={`w-full h-full object-cover object-[center_65%] ${zoomClass}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1020]/85 via-[#0B1020]/40 to-transparent" />
+        </>
+      );
     }
-  };
 
-  return (
-    <section className="relative w-full overflow-hidden">
-      <div
-        ref={containerRef}
-        className={`flex transition-transform duration-700 ease-in-out ${getThemeClasses(banners[current].theme)} ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
-        style={{ transform: `translateX(calc(-${current * 100}% + ${dragOffset}px))` }}
-        onMouseEnter={() => !isDragging && setIsAutoPlaying(false)}
-        onMouseLeave={handleMouseLeave}
-        onMouseDown={onMouseDown}
-        onMouseMove={onMouseMove}
-        onMouseUp={onMouseUp}
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
-      >
-        {banners.map((banner) => (
-          <div
-            key={banner.id}
-            className="w-full flex-shrink-0 relative min-h-[500px] sm:min-h-[600px] lg:min-h-[700px]"
-          >
-            {/* Background Image */}
-            <div className="absolute inset-0">
-              <img
-                src={banner.image}
-                alt={banner.title}
-                className="w-full h-full object-cover object-center"
-                loading={banner.id === 1 ? 'eager' : 'lazy'}
-              />
-              <div className={`absolute inset-0 ${getOverlayClasses(banner.theme)}`} />
-            </div>
+    if (slideId === 'fashion') {
+      return (
+        <>
+          <img
+            src={resolve(IMG.bannerWomen, IMG.bannerMen)}
+            alt="Lifestyle fashion sneakers worn in a sunlit courtyard"
+            loading="lazy"
+            onError={() => markFailed(IMG.bannerWomen)}
+            className={`w-full h-full object-cover object-[center_68%] ${zoomClass}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1020]/82 via-[#0B1020]/35 to-transparent" />
+        </>
+      );
+    }
 
-            {/* Content */}
-            <div className="relative z-10 h-full flex items-center">
-              <div className="px-4 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto">
-                <div className="max-w-2xl space-y-4 sm:space-y-6">
-                  <h2 className="text-4xl sm:text-5xl lg:text-7xl font-black tracking-tight leading-[0.9]">
-                    {banner.title.split(' ').map((word, i) => (
-                      <span key={i} className={i === 1 ? 'text-primary' : ''}>
-                        {word}{' '}
-                      </span>
-                    ))}
-                  </h2>
-                  <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-lg leading-relaxed">
-                    {banner.description}
-                  </p>
-                  <div className="flex flex-wrap gap-3 pt-2">
-                    <Link
-                      href={banner.ctaLink}
-                      className="bg-primary hover:bg-primary-hover text-white px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-xl font-bold tracking-wide transition-all duration-300 transform active:scale-95 flex items-center gap-2 text-sm"
-                    >
-                      {banner.ctaText}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                    {banner.secondaryCtaText && banner.secondaryCtaLink && (
-                      <Link
-                        href={banner.secondaryCtaLink}
-                        className="bg-background/80 hover:bg-background text-foreground border border-border hover:border-muted-foreground/50 px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-xl font-semibold transition-all duration-300 text-sm backdrop-blur-sm"
-                      >
-                        {banner.secondaryCtaText}
-                      </Link>
-                    )}
-                  </div>
-                </div>
+    if (slideId === 'variety') {
+      const panels = [
+        { src: IMG.streetSneakers, fallback: IMG.bannerMen, label: 'Sneakers' },
+        { src: IMG.running, fallback: IMG.bannerMen, label: 'Sports' },
+        { src: IMG.formal, fallback: IMG.classicFormal, label: 'Formals' },
+        { src: IMG.sandals, fallback: IMG.monsoon, label: 'Sandals' },
+      ];
+      return (
+        <>
+          <div className="grid grid-cols-2 sm:grid-cols-4 h-full w-full gap-[2px] bg-[#0B1020]">
+            {panels.map((p) => (
+              <div key={p.label} className="relative h-full w-full overflow-hidden">
+                <img
+                  src={resolve(p.src, p.fallback)}
+                  alt={p.label}
+                  loading="lazy"
+                  onError={() => markFailed(p.src)}
+                  className={`w-full h-full object-cover ${zoomClass}`}
+                />
+                <span className="hidden sm:inline-block absolute top-5 right-4 rounded-full bg-[#0B1020]/55 backdrop-blur-md px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/90">
+                  {p.label}
+                </span>
               </div>
-            </div>
+            ))}
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1020]/88 via-[#0B1020]/50 to-[#0B1020]/15" />
+        </>
+      );
+    }
 
-            {/* Slide Number */}
-            <div className="absolute bottom-6 right-6 z-20 text-right">
-              <span className="text-5xl sm:text-6xl font-black text-foreground/10">
-                {String(banner.id).padStart(2, '0')}
+    if (slideId === 'marketplace') {
+      return (
+        <>
+          <img
+            src={resolve(IMG.sneakerWall, IMG.running)}
+            alt="Curated footwear-only marketplace sneaker display"
+            loading="lazy"
+            onError={() => markFailed(IMG.sneakerWall)}
+            className={`w-full h-full object-cover object-center ${zoomClass}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B1020]/88 via-[#0B1020]/55 to-[#0B1020]/20" />
+        </>
+      );
+    }
+
+    // Occasions triptych: Everyday · Occasions · Functions
+    const moments = [
+      { src: IMG.casualCanvas, fallback: IMG.bannerWomen, label: 'Everyday' },
+      { src: IMG.bootsDark, fallback: IMG.bannerMen, label: 'Occasions' },
+      { src: IMG.classicFormal, fallback: IMG.formal, label: 'Functions' },
+    ];
+    return (
+      <>
+        <div className="grid grid-cols-3 h-full w-full gap-[2px] bg-[#0B1020]">
+          {moments.map((m) => (
+            <div key={m.label} className="relative h-full w-full overflow-hidden">
+              <img
+                src={resolve(m.src, m.fallback)}
+                alt={m.label}
+                loading="lazy"
+                onError={() => markFailed(m.src)}
+                className={`w-full h-full object-cover ${zoomClass}`}
+              />
+              <span className="hidden sm:inline-block absolute top-5 right-4 rounded-full bg-[#0B1020]/55 backdrop-blur-md px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white/90">
+                {m.label}
               </span>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1020]/88 via-[#0B1020]/45 to-[#0B1020]/15" />
+      </>
+    );
+  };
 
-      {/* Navigation Arrows (hidden on mobile) */}
+  const current = slides[activeIndex];
+
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label="Zarwinto lifestyle showcase"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative w-full overflow-hidden bg-[#0B1020] min-h-[500px] sm:min-h-[560px] lg:min-h-[600px] flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    >
+      {/* Full-bleed crossfading slides */}
+      {slides.map((slide, idx) => {
+        const isActive = idx === activeIndex;
+        return (
+          <div
+            key={slide.id}
+            aria-hidden={!isActive}
+            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+              isActive ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none z-0'
+            }`}
+          >
+            {renderBackground(slide.id, isActive)}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/75 via-transparent to-[#0B1020]/20" />
+          </div>
+        );
+      })}
+
+      {/* Minimal Side Arrows (Desktop) */}
       <button
-        onClick={() => { prev(); setIsAutoPlaying(false); }}
-        className="hidden sm:block absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 bg-background/80 hover:bg-background text-foreground rounded-full border border-border shadow-lg transition-all duration-300 backdrop-blur-sm"
+        type="button"
+        onClick={prev}
         aria-label="Previous slide"
+        className="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white items-center justify-center transition-all active:scale-95"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
       <button
-        onClick={() => { next(); setIsAutoPlaying(false); }}
-        className="hidden sm:block absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2.5 bg-background/80 hover:bg-background text-foreground rounded-full border border-border shadow-lg transition-all duration-300 backdrop-blur-sm"
+        type="button"
+        onClick={next}
         aria-label="Next slide"
+        className="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white items-center justify-center transition-all active:scale-95"
       >
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      {/* Dots Indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-        {banners.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => { setCurrent(i); setIsAutoPlaying(false); }}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              i === current ? 'w-8 bg-primary' : 'w-2 bg-foreground/30 hover:bg-foreground/50'
-            }`}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
+      {/* Clean Editorial Copy Overlay */}
+      <div className="relative z-10 flex-1 flex items-center">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-16 py-12 sm:py-16">
+          <div key={current.id} aria-live="polite" className="max-w-xl animate-fade-in-up">
+            {activeIndex === 0 ? (
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.04]">
+                {current.heading}
+              </h1>
+            ) : (
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.04]">
+                {current.heading}
+              </h2>
+            )}
+
+            <p className="mt-4 text-base sm:text-lg text-white/85 leading-relaxed max-w-md">
+              {current.copy}
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href={current.primaryCta.href}
+                className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-7 py-3.5 rounded-full font-extrabold text-sm sm:text-base shadow-xl shadow-primary/30 transition-all hover:-translate-y-0.5 active:scale-95"
+              >
+                {current.primaryCta.label}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              {current.secondaryCta && (
+                <Link
+                  href={current.secondaryCta.href}
+                  className="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white px-7 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all hover:-translate-y-0.5 active:scale-95"
+                >
+                  {current.secondaryCta.label}
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Minimal Bottom Switcher Bar */}
+      <div className="relative z-10 bg-gradient-to-t from-[#0B1020]/70 to-transparent">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-16 pb-5 pt-3 flex items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label="Hero slides"
+            className="flex items-center gap-2 sm:gap-3 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex-1"
+          >
+            {slides.map((slide, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Slide ${idx + 1}: ${slide.shortLabel}`}
+                  onClick={() => goTo(idx)}
+                  className={`relative shrink-0 flex items-center gap-2 rounded-full pl-1.5 pr-3.5 py-1.5 transition-all overflow-hidden border ${
+                    isActive
+                      ? 'bg-white/20 backdrop-blur-md border-white/60 text-white'
+                      : 'bg-white/5 border-white/15 text-white/70 hover:bg-white/15 hover:text-white'
+                  }`}
+                >
+                  <img
+                    src={resolve(slide.thumb, slide.thumbFallback)}
+                    alt=""
+                    loading="lazy"
+                    onError={() => markFailed(slide.thumb)}
+                    className="h-6 w-8 rounded-full object-cover shrink-0"
+                  />
+                  <span className="text-xs font-bold whitespace-nowrap">{slide.shortLabel}</span>
+                  {isActive && !isPaused && !prefersReducedMotion && (
+                    <span
+                      key={`bar-${activeIndex}`}
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] bg-accent origin-left"
+                      style={{
+                        animation: `heroCleanProgress ${SLIDE_DURATION_MS}ms linear forwards`,
+                      }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
+              className="h-8 w-8 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-colors"
+            >
+              {isPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+            </button>
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous slide"
+              className="md:hidden h-8 w-8 rounded-full bg-white/15 hover:bg-white/30 border border-white/25 text-white flex items-center justify-center"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next slide"
+              className="md:hidden h-8 w-8 rounded-full bg-white/15 hover:bg-white/30 border border-white/25 text-white flex items-center justify-center"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes heroCleanProgress {
+          from {
+            transform: scaleX(0);
+          }
+          to {
+            transform: scaleX(1);
+          }
+        }
+      `}</style>
     </section>
   );
 }

@@ -3,10 +3,9 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { ShoppingCart, Heart, Search, User, Menu, X, ChevronRight, Sun, Moon } from 'lucide-react';
+import { ShoppingCart, Heart, Search, User, Menu, X, ChevronRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
 import { getProductsClient } from '../lib/data/products.client';
 import { Product } from '../types';
 import ShimmerImage from './ShimmerImage';
@@ -24,7 +23,6 @@ interface Suggestion {
 export const Header: React.FC = () => {
   const { cartCount, wishlist } = useCart();
   const { user } = useAuth();
-  const { theme, themeMounted, toggleTheme } = useTheme();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [products, setProducts] = useState<Product[]>([]);
@@ -146,14 +144,12 @@ export const Header: React.FC = () => {
     }
   };
 
-   const navLinks = [
-      { label: 'Men', href: '/shop?gender=male' },
-      { label: 'Women', href: '/shop?gender=female' },
-      { label: 'Categories', href: '/shop' },
-      { label: 'Brands', href: '/shop' },
-      { label: 'Under ₹999', href: '/shop?maxPrice=999' },
-      { label: 'Partners', href: '/partners' },
-    ];
+  const navLinks = [
+    { label: 'Men', href: '/men' },
+    { label: 'Women', href: '/women' },
+    { label: 'Shop', href: '/shop' },
+    { label: 'Partners', href: '/partners' },
+  ];
 
   return (
     <header className="sticky top-0 z-50 w-full glass-panel border-b border-border backdrop-blur-md">
@@ -302,17 +298,6 @@ export const Header: React.FC = () => {
             >
               <Search className="h-4 w-4 sm:h-5 sm:w-5" />
             </Link>
-
-            {/* Theme Toggle - only render after mount to avoid hydration mismatch */}
-            {mounted && (
-              <button
-                onClick={toggleTheme}
-                className="p-1.5 sm:p-2 text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary"
-                aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              >
-                {theme === 'light' ? <Moon className="h-4 w-4 sm:h-5 sm:w-5" /> : <Sun className="h-4 w-4 sm:h-5 sm:w-5" />}
-              </button>
-            )}
 
             {/* Wishlist */}
             <Link

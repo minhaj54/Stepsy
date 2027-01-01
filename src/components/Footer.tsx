@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { MapPin, Mail, Store, MessageCircle } from 'lucide-react';
+import { MapPin, Mail, Store, MessageCircle, Camera } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Logo from './Logo';
 
@@ -26,27 +26,39 @@ export const Footer: React.FC = () => {
       </a>
       <footer className="w-full bg-background border-t border-border text-muted-foreground mt-auto">
 
-      {/* Newsletter Banner */}
-      <div className="border-b border-border py-6 sm:py-8 bg-gradient-to-r from-background via-primary/5 to-background">
+      {/* Community banner */}
+      <div className="border-b border-white/10 py-6 sm:py-8 bg-[#0B1020]">
         <div className="px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-6 sm:gap-8 items-center">
             <div>
-              <h3 className="text-lg sm:text-xl font-bold text-foreground tracking-tight sm:text-2xl">
+              <span className="inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#C7D2FE]">
+                Zarwinto community
+              </span>
+              <h3 className="mt-3 text-xl sm:text-2xl font-black text-white tracking-tight">
                 Join Zarwinto on WhatsApp/Instagram
               </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-2 text-sm sm:text-base text-white/80 leading-relaxed">
                 Join our WhatsApp and Instagram for new arrivals, restocks, and weekly edits.
               </p>
             </div>
-            <div className="md:justify-self-end w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row gap-3 md:justify-self-end w-full sm:w-auto">
               <a
                 href="https://chat.whatsapp.com/B5WzIvmc3pV4mHWSn7Ej6v?s=sw&p=a&iam=2"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1eb455] text-white px-6 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1eb455] text-white px-6 py-3.5 rounded-full font-bold text-sm transition-all duration-300 active:scale-95"
               >
                 <MessageCircle className="h-5 w-5" />
                 Join on WhatsApp
+              </a>
+              <a
+                href="https://www.instagram.com/zarwinto"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 border border-white/30 bg-white/10 hover:bg-white text-white hover:text-[#111827] px-6 py-3.5 rounded-full font-bold text-sm transition-all duration-300 active:scale-95"
+              >
+                <Camera className="h-5 w-5" />
+                Follow on Instagram
               </a>
             </div>
           </div>
