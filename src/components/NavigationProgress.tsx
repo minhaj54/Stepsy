@@ -1,49 +1,106 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+
+const MINIMUM_VISIBLE_MS = 250;
+const NAVIGATION_TIMEOUT_MS = 10000;
 
 export default function NavigationProgress() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const routeKey = `${pathname}?${searchParams.toString()}`;
   const [isLoading, setIsLoading] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [mounted, setMounted] = useState(false);
+  const previousRoute = useRef(routeKey);
+  const navigationStartedAt = useRef(0);
+  const pendingLinkNavigation = useRef(false);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
+  const startLoading = useCallback(() => {
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    navigationStartedAt.current = Date.now();
+    setIsLoading(true);
+    hideTimer.current = setTimeout(() => {
+      setIsLoading(false);
+      pendingLinkNavigation.current = false;
+      hideTimer.current = null;
+    }, NAVIGATION_TIMEOUT_MS);
+  }, []);
+
+  const finishLoading = useCallback(() => {
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    const elapsed = Date.now() - navigationStartedAt.current;
+    hideTimer.current = setTimeout(() => {
+      setIsLoading(false);
+      pendingLinkNavigation.current = false;
+      hideTimer.current = null;
+    }, Math.max(0, MINIMUM_VISIBLE_MS - elapsed));
   }, []);
 
   useEffect(() => {
-    if (!mounted) return;
-    setIsLoading(true);
-    setProgress(30);
+    const handleClick = (event: MouseEvent) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        !(event.target instanceof Element)
+      ) {
+        return;
+      }
 
-    const timer1 = setTimeout(() => setProgress(60), 100);
-    const timer2 = setTimeout(() => setProgress(80), 200);
-    const timer3 = setTimeout(() => {
-      setProgress(100);
-      setTimeout(() => {
-        setIsLoading(false);
-        setProgress(0);
-      }, 200);
-    }, 300);
+      const link = event.target.closest<HTMLAnchorElement>('a[href]');
+      if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+      const destination = new URL(link.href, window.location.href);
+      if (
+        destination.origin !== window.location.origin ||
+        (destination.pathname === window.location.pathname && destination.search === window.location.search)
+      ) {
+        return;
+      }
+
+      pendingLinkNavigation.current = true;
+      startLoading();
+    };
+
+    const handlePopState = () => {
+      pendingLinkNavigation.current = true;
+      startLoading();
+    };
+
+    document.addEventListener('click', handleClick, true);
+    window.addEventListener('popstate', handlePopState);
 
     return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
+      document.removeEventListener('click', handleClick, true);
+      window.removeEventListener('popstate', handlePopState);
+      if (hideTimer.current) clearTimeout(hideTimer.current);
     };
-  }, [mounted, pathname, searchParams]);
+  }, [startLoading]);
+
+  useEffect(() => {
+    if (previousRoute.current === routeKey) return;
+    previousRoute.current = routeKey;
+
+    if (!pendingLinkNavigation.current) startLoading();
+    finishLoading();
+  }, [finishLoading, routeKey, startLoading]);
 
   if (!isLoading) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[9999] h-1 bg-primary/20">
-      <div
-        className="h-full bg-primary transition-all duration-300 ease-out"
-        style={{ width: `${progress}%` }}
-      />
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Loading page"
+      className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center bg-black/10"
+    >
+      <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-background/95 shadow-xl backdrop-blur-sm">
+        <span className="h-9 w-9 rounded-full border-[3px] border-primary/20 border-t-primary motion-safe:animate-spin motion-reduce:animate-none" />
+        <span className="sr-only">Loading page</span>
+      </div>
     </div>
   );
 }
